@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme-stage="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f4fbf8">
+<title>سوق العرب — لعبة الثروة والاستثمار</title>
+<meta name="description" content="سوق العرب: لعبة ضغط واستثمار عربية. اضغط، اجمع الثروة، اشتري الترقيات، تداول الذهب والعملات والبورصة، واصعد 20 مرحلة حتى تصبح أسطورة السوق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fbf8; --surface:#ffffff; --surface2:#ffffff; --surface3:rgba(15,23,42,.045);
+  --line:rgba(15,23,42,.10); --line-strong:rgba(15,23,42,.18);
+  --text:#0f172a; --text2:#334155; --muted:#64748b;
+  --accent:#0d9488; --accent2:#14b8a6; --gold:#f5c451;
+  --on-accent:#ffffff; --btn-grad:linear-gradient(160deg,#14b8a6,#0d9488);
+  --glow:rgba(13,148,136,.35); --shadow:0 14px 34px -18px rgba(15,23,42,.35);
+  --marquee-bg:rgba(15,23,42,.05); --nav-bg:rgba(255,255,255,.92);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:'Tajawal','Cairo',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  transition:background .5s ease,color .5s ease;
+  padding-bottom:92px;
+}
+h1,h2,h3,.disp{font-family:'Cairo',sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{max-width:440px;margin:0 auto;padding:0 14px}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.hide{display:none!important}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:10.5px;font-weight:500}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:var(--nav-bg);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:440px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:7px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14.5px;font-family:'Cairo'}
+.brand .logo{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;
+  background:var(--btn-grad);color:var(--on-accent);box-shadow:0 6px 14px -7px var(--glow)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+  padding:4px 8px;border-radius:999px;background:var(--surface3);border:1px solid var(--line);white-space:nowrap}
+.pill.gem{color:#0ea5e9;border-color:rgba(14,165,233,.3);background:rgba(14,165,233,.1)}
+.pill.save{color:#059669;border-color:rgba(5,150,105,.28);background:rgba(5,150,105,.1)}
+.spacer{flex:1}
+.icon-btn{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;font-size:14px;
+  background:var(--surface3);border:1px solid var(--line)}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sec{margin-top:12px}
+.h2{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}
+.h2 h3{margin:0;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.h2 small{font-size:10.5px;color:var(--muted);font-weight:600}
+
+/* stage card */
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.stage-name{font-weight:900;font-size:14.5px;display:flex;align-items:center;gap:6px;font-family:'Cairo'}
+.stage-name .n{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent);
+  border:1px solid var(--line-strong);padding:1px 6px;border-radius:7px}
+.chip{font-size:10px;font-weight:700;padding:4px 8px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface3);color:var(--muted)}
+.chip.ok{color:#059669;border-color:rgba(5,150,105,.3);background:rgba(5,150,105,.1)}
+.chip.warn{color:#b45309;border-color:rgba(180,83,9,.3);background:rgba(180,83,9,.12)}
+.chip.bad{color:#dc2626;border-color:rgba(220,38,38,.3);background:rgba(220,38,38,.12)}
+.track{display:flex;gap:3px;margin:2px 0 8px}
+.track i{flex:1;height:5px;border-radius:3px;background:var(--surface3)}
+.track i.on{background:var(--btn-grad);box-shadow:0 0 8px -2px var(--glow)}
+.bar{height:8px;border-radius:6px;background:var(--surface3);overflow:hidden}
+.bar > i{display:block;height:100%;width:0;border-radius:6px;background:var(--btn-grad);transition:width .25s ease}
+.bar-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px;font-weight:600}
+
+/* bank card */
+.bank{position:relative;border-radius:22px;padding:16px;overflow:hidden;color:#fff;
+  background:linear-gradient(140deg,#0d4a43,#115e59 55%,#0f3936);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 40px -22px rgba(0,0,0,.55)}
+.bank::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(-24deg,transparent 30%,rgba(255,255,255,.16) 46%,transparent 62%);
+  transform:translateX(-120%);animation:sheen 6.5s linear infinite}
+@keyframes sheen{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.bank-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;position:relative}
+.bank-lbl{font-size:10.5px;color:rgba(255,255,255,.72);font-weight:700}
+.bal{font-size:30px;font-weight:700;line-height:1.15;margin:2px 0 0;letter-spacing:-.5px}
+.bal .cur{font-size:12.5px;font-weight:700;margin-inline-start:5px;font-family:'Tajawal'}
+.tier{font-size:10px;font-weight:800;padding:5px 9px;border-radius:9px;color:#1b1305;white-space:nowrap;
+  background:linear-gradient(135deg,#ffe9a8,#f5c451);box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px;position:relative}
+.bg-cell{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:7px 9px}
+.bg-cell b{display:block;font-size:12.5px;font-weight:600;margin-top:1px}
+.bg-cell span{font-size:9.5px;color:rgba(255,255,255,.65);font-weight:600}
+.bank-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;position:relative;
+  font-size:10px;color:rgba(255,255,255,.7);font-weight:700;letter-spacing:.05em}
+.bank-foot .num{font-family:'IBM Plex Mono',monospace;letter-spacing:.06em}
+
+/* tap */
+.tap-zone{position:relative;display:grid;place-items:center;padding:16px 0 6px;min-height:246px}
+.tap{position:relative;width:206px;height:206px;border-radius:50%;display:grid;place-items:center;
+  background:var(--btn-grad);
+  box-shadow:0 24px 44px -22px rgba(0,0,0,.6),0 0 0 9px var(--surface3),0 0 0 18px rgba(0,0,0,.02),0 0 60px -14px var(--glow),
+    inset 0 -12px 22px rgba(0,0,0,.28), inset 0 10px 20px rgba(255,255,255,.35);
+  transition:transform .07s ease,box-shadow .07s ease;user-select:none;touch-action:manipulation}
+.tap:active,.tap.press{transform:scale(.94);box-shadow:0 12px 24px -16px rgba(0,0,0,.6),0 0 0 7px var(--surface3),0 0 40px -16px var(--glow),inset 0 -8px 16px rgba(0,0,0,.3)}
+.tap.fever{animation:feverglow 1.05s infinite alternate}
+@keyframes feverglow{from{box-shadow:0 0 0 10px var(--surface3),0 0 40px -8px var(--glow),0 24px 44px -22px rgba(0,0,0,.6)}
+  to{box-shadow:0 0 0 14px var(--surface3),0 0 90px 2px var(--glow),0 24px 44px -22px rgba(0,0,0,.6)}}
+.tap-core{text-align:center;color:var(--on-accent);font-weight:900;line-height:1.15;pointer-events:none;font-family:'Cairo'}
+.tap-core .big{font-size:15px;display:block;opacity:.95}
+.tap-core .val{font-size:31px;display:block;font-family:'IBM Plex Mono',monospace;font-weight:700}
+.tap-core .sub{font-size:10px;font-weight:700;opacity:.8;display:block;margin-top:4px}
+.ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.25);pointer-events:none}
+.ripple{position:absolute;border-radius:50%;border:2px solid var(--accent2);pointer-events:none;animation:rip .54s ease-out forwards}
+@keyframes rip{from{width:20px;height:20px;opacity:.85}to{width:310px;height:310px;opacity:0}}
+.float{position:absolute;font-weight:700;font-size:18px;color:var(--accent);pointer-events:none;
+  font-family:'IBM Plex Mono',monospace;animation:fl .82s ease-out forwards}
+.float.crit{color:#d97706;font-size:26px;text-shadow:0 0 14px rgba(245,196,81,.9)}
+@keyframes fl{0%{transform:translate(0,0) scale(.7);opacity:0}
+  20%{transform:translate(var(--dx,0),-16px) scale(1.12);opacity:1}
+  100%{transform:translate(calc(var(--dx,0)*2),-92px) scale(.95);opacity:0}}
+.critring{position:absolute;width:40px;height:40px;border-radius:50%;border:3px solid #f5c451;pointer-events:none;animation:crp .52s ease-out forwards}
+@keyframes crp{from{transform:scale(.4);opacity:1}to{transform:scale(3.4);opacity:0}}
+.spark{position:absolute;width:6px;height:6px;border-radius:2px;background:var(--accent2);pointer-events:none;
+  animation:sp .48s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--sx),var(--sy)) rotate(200deg) scale(.2);opacity:0}}
+
+/* fever */
+.fever{margin-top:6px}
+.fever-top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:5px}
+.fever-top .m{color:var(--accent)}
+.fever.hot .bar > i{animation:shimmer 1.75s linear infinite;
+  background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent))}
+@keyframes shimmer{to{filter:brightness(1.35)}}
+
+/* upgrades */
+.up{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:16px;margin-bottom:8px;
+  background:var(--surface);border:1px solid var(--line);transition:transform .12s ease}
+.up:active{transform:scale(.985)}
+.up.locked{opacity:.55}
+.up .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:18px;flex:0 0 auto;
+  background:var(--surface3);border:1px solid var(--line)}
+.up .info{flex:1;min-width:0}
+.up .nm{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px;font-family:'Cairo'}
+.up .nm .lv{font-size:9px;font-weight:700;color:var(--accent);background:var(--surface3);
+  border:1px solid var(--line);padding:0 5px;border-radius:6px;font-family:'IBM Plex Mono',monospace}
+.up .ef{font-size:10px;color:var(--muted);margin-top:1px;font-weight:500}
+.buy{flex:0 0 auto;min-width:88px;text-align:center;padding:9px 10px;border-radius:13px;font-size:11.5px;font-weight:800;
+  background:var(--btn-grad);color:var(--on-accent);box-shadow:0 8px 18px -12px var(--glow)}
+.buy.bot{background:linear-gradient(160deg,#fb923c,#ea580c)}
+.buy.no{background:var(--surface3);color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.buy .c{display:block;font-size:9.5px;font-weight:600;opacity:.9;font-family:'IBM Plex Mono',monospace}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:45;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav-in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:13px;
+  font-size:9px;font-weight:800;color:var(--muted);transition:color .2s,background .2s}
+.nav button .e{font-size:17px;line-height:1}
+.nav button.on{color:var(--accent);background:var(--surface3)}
+.nav button:active{transform:scale(.96)}
+
+/* views */
+.view{display:none;animation:fade .22s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* marquee */
+.ticker{overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--marquee-bg);
+  padding:6px 0;margin-top:10px}
+.ticker .tk{display:flex;gap:24px;white-space:nowrap;animation:tk 58s linear infinite;font-size:10.5px;font-weight:600}
+.ticker .tk span{color:var(--text2)}
+.ticker .tk b{color:var(--accent)}
+@keyframes tk{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* toasts */
+.toasts{position:fixed;top:58px;left:0;right:0;z-index:70;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 14px}
+.toast{max-width:400px;width:100%;padding:10px 13px;border-radius:15px;font-size:11.5px;font-weight:700;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  animation:tin .28s ease,tout .3s ease 2.9s forwards;display:flex;gap:8px;align-items:center}
+.toast.good{border-color:rgba(5,150,105,.45)}
+.toast.bad{border-color:rgba(220,38,38,.45)}
+.toast.gold{border-color:rgba(217,119,6,.5)}
+@keyframes tin{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(-12px) scale(.97)}}
+
+/* rows */
+.row{display:flex;align-items:center;gap:10px;padding:11px;border-radius:15px;margin-bottom:8px;
+  background:var(--surface);border:1px solid var(--line)}
+.row .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;
+  background:var(--surface3);border:1px solid var(--line);flex:0 0 auto}
+.row .info{flex:1;min-width:0}
+.row .nm{font-size:12.5px;font-weight:800;font-family:'Cairo'}
+.row .ds{font-size:10px;color:var(--muted);font-weight:500;margin-top:1px}
+.btn{padding:9px 13px;border-radius:12px;font-size:11.5px;font-weight:800;background:var(--btn-grad);
+  color:var(--on-accent);box-shadow:0 8px 18px -12px var(--glow)}
+.btn.ghost{background:var(--surface3);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.done{background:rgba(5,150,105,.14);color:#059669;border:1px solid rgba(5,150,105,.3);box-shadow:none}
+.btn:disabled{opacity:.55}
+.seg{display:flex;gap:3px;background:var(--surface3);border:1px solid var(--line);border-radius:13px;padding:3px;margin-bottom:10px;overflow-x:auto}
+.seg button{flex:1;padding:7px 6px;border-radius:10px;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--surface);color:var(--accent);box-shadow:0 4px 12px -8px rgba(0,0,0,.25)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.tile .e{font-size:21px}
+.tile .t{font-size:10.5px;font-weight:800;margin-top:3px;font-family:'Cairo'}
+.tile .d{font-size:9px;color:var(--muted);font-weight:600;margin-top:1px}
+
+canvas.chart{width:100%;height:130px;display:block;border-radius:12px;background:var(--surface3);border:1px solid var(--line)}
+.mkt-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+.mkt-head .p{font-size:23px;font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px;
+  background:rgba(3,6,12,.62);backdrop-filter:blur(6px)}
+.modal.on{display:grid;animation:fade .2s ease}
+.sheet{width:100%;max-width:420px;max-height:86vh;overflow:auto;border-radius:24px;padding:18px;
+  background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow);animation:panel .25s ease}
+@keyframes panel{from{transform:translateY(8px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 4px;font-size:17px;font-weight:900;font-family:'Cairo'}
+.sheet p{margin:0 0 12px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}
+.tog{width:44px;height:25px;border-radius:999px;background:var(--surface3);border:1px solid var(--line);position:relative;transition:background .2s;flex:0 0 auto}
+.tog::after{content:'';position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.tog.on{background:var(--btn-grad);border-color:transparent}
+.tog.on::after{transform:translateX(-19px);background:#fff}
+
+/* wheel */
+.wheel-wrap{position:relative;width:240px;height:240px;margin:8px auto 4px}
+.wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4.2s cubic-bezier(.16,.9,.1,1);
+  box-shadow:0 0 0 7px var(--surface3),0 0 44px -14px var(--glow),var(--shadow)}
+.wheel-pin{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:20px;z-index:3}
+.wheel-hub{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;
+  background:var(--btn-grad);display:grid;place-items:center;font-size:13px;color:var(--on-accent);font-weight:900;z-index:2;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+
+/* leaderboard */
+.lb-you{display:flex;align-items:center;gap:10px;padding:13px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line-strong)}
+.rank-badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+  background:var(--surface3);border:1px solid var(--line)}
+.lb-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;margin-bottom:6px;
+  background:var(--surface);border:1px solid var(--line);font-size:11.5px}
+.lb-row .pos{width:20px;text-align:center;font-weight:700;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10.5px}
+.lb-row .av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--surface3)}
+.lb-row .nm{flex:1;font-weight:800}
+.lb-row .vl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;color:var(--accent)}
+.lb-row.passed{opacity:.55}
+.lb-row .rw{font-size:9px;color:#059669;font-weight:700}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:11.5px;gap:8px}
+.kv b{font-family:'IBM Plex Mono',monospace;font-weight:600;text-align:left}
+.spark-line{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:14px 0}
+.taxbar{position:fixed;bottom:100px;left:0;right:0;z-index:44;padding:0 14px;max-width:440px;margin:0 auto}
+.taxbar .in{background:var(--surface);border:1px solid rgba(220,38,38,.45);border-radius:16px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
+input.field{background:var(--surface3);border:1px solid var(--line);border-radius:12px;padding:10px;
+  color:var(--text);font-family:inherit;font-size:12px;width:100%}
+</style>
+</head>
+<body>
+<div class="toasts" id="toasts"></div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand"><span class="logo">🕌</span> سوق العرب</div>
+    <span class="pill gem">💎 <span class="mono" id="hdrGems">0</span></span>
+    <span class="spacer"></span>
+    <span class="pill save" id="savePill">✓ محفوظ</span>
+    <button class="icon-btn" id="btnSettings" aria-label="الإعدادات">⚙️</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="view on" id="view-tap">
+    <div class="card sec" style="margin-top:12px">
+      <div class="stage-top">
+        <div class="stage-name"><span class="n mono" id="stageNum">1/20</span><span id="stageName">البداية النقية</span></div>
+        <span class="chip ok" id="taxChip">معفى ضريبياً</span>
+      </div>
+      <div class="track" id="stageTrack"></div>
+      <div class="bar"><i id="stageBar"></i></div>
+      <div class="bar-lbl"><span id="stageNeed">0 / 0</span><span id="stageLeft"></span></div>
+    </div>
+
+    <div class="sec bank" id="bankCard">
+      <div class="bank-top">
+        <div>
+          <div class="bank-lbl">الثروة النقدية</div>
+          <div class="bal mono"><span id="balance">0</span><span class="cur">ج.م</span></div>
+        </div>
+        <div class="tier" id="tierName">كلاسيك ميزة</div>
+      </div>
+      <div class="bank-grid">
+        <div class="bg-cell"><span>الدخل / ثانية</span><b class="mono" id="ips">0</b></div>
+        <div class="bg-cell"><span>الكاش باك</span><b class="mono" id="cashback">0%</b></div>
+        <div class="bg-cell"><span>قيمة الضغطة</span><b class="mono" id="tapPower">1</b></div>
+        <div class="bg-cell"><span>الثيم الحالي</span><b id="themeName" style="font-size:11px">نعناع النيل المشرق</b></div>
+      </div>
+      <div class="bank-foot">
+        <span id="cardNum" class="num">•••• 0000 •••• 0000</span>
+        <span id="cardHolder">سوق العرب — GUEST</span>
+      </div>
+    </div>
+
+    <div class="tap-zone" id="tapZone">
+      <button class="tap" id="tapBtn" aria-label="اضغط للربح">
+        <span class="ring"></span>
+        <span class="tap-core">
+          <span class="big">اضغط للربح</span>
+          <span class="val" id="tapValue">+1</span>
+          <span class="sub">مسافة Spacebar شغالة</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="card fever" id="feverBox">
+      <div class="fever-top"><span>حماس الضغط <span class="m mono" id="feverMult">×1.0</span></span><span class="muted mono" id="comboTxt">0%</span></div>
+      <div class="bar"><i id="feverBar"></i></div>
+      <div class="bar-lbl"><span id="feverHint">اضغط بسرعة تملأ شريط الحماس</span><span id="feverTime"></span></div>
+    </div>
+
+    <div class="ticker"><div class="tk" id="ticker"></div></div>
+
+    <div class="h2"><h3>⚡ أقوى ترقية عندك</h3><small id="upsCount">0 ترقية</small></div>
+    <div id="quickUps"></div>
+    <button class="btn ghost" style="width:100%;margin-top:2px" id="btnAllUps">كل الترقيات ←</button>
+  </section>
+
+  <section class="view" id="view-ups">
+    <div class="h2" style="margin-top:12px"><h3>⚡ الترقيات والمشاريع</h3><small id="upsCount2"></small></div>
+    <p class="small muted" style="margin:0 2px 10px">كل ترقية بتزود دخلك. المقفول بيتفتح لما توصل لعتبة المرحلة المطلوبة.</p>
+    <div id="allUps"></div>
+    <div class="h2"><h3>🧾 سجل العمليات</h3><small id="logCount"></small></div>
+    <div class="card" id="logBox" style="max-height:210px;overflow:auto"></div>
+  </section>
+
+  <section class="view" id="view-markets">
+    <div class="seg" id="mktSeg" style="margin-top:12px">
+      <button class="on" data-tab="gold">🥇 الذهب</button>
+      <button data-tab="fx">💵 العملات</button>
+      <button data-tab="stocks">📈 البورصة</button>
+      <button data-tab="news">📰 الأخبار</button>
+    </div>
+
+    <div class="card" id="goldPanel">
+      <div class="mkt-head">
+        <div><div class="bank-lbl">سعر جرام الذهب (عيار 21)</div>
+          <div class="p mono" id="goldPrice">0</div></div>
+        <div class="center"><div class="bank-lbl">التغير</div><div class="mono" id="goldChg" style="font-weight:700;font-size:12px">0%</div></div>
+      </div>
+      <canvas class="chart" id="goldChart" height="130"></canvas>
+      <div class="grid2" style="margin-top:10px">
+        <div class="bg-cell" style="background:var(--surface3);border-color:var(--line);color:var(--text)"><span style="color:var(--muted)">الجرامات</span><b class="mono" id="goldOwn">0</b></div>
+        <div class="bg-cell" style="background:var(--surface3);border-color:var(--line);color:var(--text)"><span style="color:var(--muted)">القيمة</span><b class="mono" id="goldVal">0</b></div>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <button class="btn" id="goldBuy">اشتري 25%</button>
+        <button class="btn ghost" id="goldSell">بيع الكل</button>
+      </div>
+      <p class="small muted center" style="margin:9px 0 0">امتلاك 3 جرام بيرفع إعفاءك الضريبي 45% من قيمته.</p>
+    </div>
+
+    <div class="card hide" id="fxPanel">
+      <div class="mkt-head">
+        <div><div class="bank-lbl">الدولار مقابل الجنيه</div>
+          <div class="p mono" id="fxPrice">0</div></div>
+        <div class="center"><div class="bank-lbl">التغير</div><div class="mono" id="fxChg" style="font-weight:700;font-size:12px">0%</div></div>
+      </div>
+      <canvas class="chart" id="fxChart" height="130"></canvas>
+      <div class="grid2" style="margin-top:10px">
+        <div class="bg-cell" style="background:var(--surface3);border-color:var(--line);color:var(--text)"><span style="color:var(--muted)">الدولارات</span><b class="mono" id="fxOwn">0</b></div>
+        <div class="bg-cell" style="background:var(--surface3);border-color:var(--line);color:var(--text)"><span style="color:var(--muted)">القيمة بالجنيه</span><b class="mono" id="fxVal">0</b></div>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <button class="btn" id="fxBuy">اشتري 25%</button>
+        <button class="btn ghost" id="fxSell">بيع الكل</button>
+      </div>
+    </div>
+
+    <div id="stocksPanel" class="hide">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;font-size:14px">📈 البورصة العالمية</h3>
+          <span class="chip warn">مخاطرة عالية</span>
+        </div>
+        <p class="small muted" style="margin:6px 0 10px">الأسعار بتتحرك لايف، عمولة 1.8%–2.7%، وتوزيعات أرباح على السهم كل ثانية.</p>
+        <div id="stockList"></div>
+      </div>
+      <div class="card sec" id="stockDetail"></div>
+    </div>
+
+    <div class="card hide" id="newsPanel">
+      <h3 style="margin:0 0 8px;font-size:14px">📰 أخبار السوق</h3>
+      <div id="newsList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-biz">
+    <div class="seg" id="bizSeg" style="margin-top:12px">
+      <button class="on" data-tab="companies">🏢 شركات اللاعبين</button>
+      <button data-tab="clans">🏰 الكلانات</button>
+      <button data-tab="vip">👑 متجر VIP</button>
+      <button data-tab="loans">🏦 القروض</button>
+    </div>
+
+    <div class="card" id="companiesPanel">
+      <h3 style="margin:0 0 4px;font-size:14px">🏢 شركات اللاعبين</h3>
+      <p class="small muted" style="margin:0 0 10px">أسّس شركة باسمك، بتدخل لك دخل ثابت وبترفع مكانتك في السوق.</p>
+      <div id="companyList"></div>
+      <div class="grid2" style="margin-top:10px">
+        <input class="field" id="companyName" placeholder="اسم شركتك" maxlength="18">
+        <button class="btn" id="btnCreateCompany">أسّس شركة</button>
+      </div>
+    </div>
+
+    <div class="card hide" id="clansPanel">
+      <h3 style="margin:0 0 4px;font-size:14px">🏰 الكلانات</h3>
+      <p class="small muted" style="margin:0 0 10px">انضم لكلان وخد مضاعف دخل جماعي.</p>
+      <div id="clanList"></div>
+    </div>
+
+    <div class="card hide" id="vipPanel">
+      <h3 style="margin:0 0 4px;font-size:14px">👑 متجر VIP</h3>
+      <p class="small muted" style="margin:0 0 10px">باقات بالجواهر بتزود دخلك وكاش باك للأبد.</p>
+      <div id="vipList"></div>
+    </div>
+
+    <div class="card hide" id="loansPanel">
+      <h3 style="margin:0 0 4px;font-size:14px">🏦 القروض — البنك المركزي</h3>
+      <p class="small muted" style="margin:0 0 10px">فايدة مركبة كل دقيقة، والسداد تلقائي من دخلك. التعثر بيصادر 85% من ثروتك.</p>
+      <div id="loanList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-social">
+    <div class="seg" id="socialSeg" style="margin-top:12px">
+      <button class="on" data-tab="leaders">🏆 المتصدرين</button>
+      <button data-tab="tasks">📋 المهام</button>
+      <button data-tab="rewards">🎁 الجوائز</button>
+    </div>
+
+    <div id="leadersPanel">
+      <div class="lb-you">
+        <div class="rank-badge" id="myRankIcon">💼</div>
+        <div style="flex:1">
+          <div style="font-size:12.5px;font-weight:900" id="myRankName">رجل أعمال صاعد</div>
+          <div class="small muted" id="myRankNext">—</div>
+        </div>
+        <div class="center"><div class="mono" style="font-weight:700;font-size:12.5px" id="myRankVal">0</div>
+          <div class="small muted">ثروتك</div></div>
+      </div>
+      <div class="bar" style="margin-top:10px"><i id="rankBar"></i></div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn" id="btnShareRank">📤 انشر رتبتك</button>
+        <button class="btn ghost" id="btnRefreshLb">🔄 تحديث</button>
+      </div>
+      <div class="seg" style="margin-top:12px" id="lbSeg">
+        <button class="on" data-tab="celebs">المشاهير</button>
+        <button data-tab="players">اللاعبين</button>
+        <button data-tab="passed">عديتهم</button>
+      </div>
+      <div id="lbList"></div>
+    </div>
+
+    <div class="hide" id="tasksPanel">
+      <div class="grid3">
+        <button class="tile" data-modal="wheel"><div class="e">🎡</div><div class="t">عجلة الحظ</div><div class="d" id="tileWheel">جاهزة</div></button>
+        <button class="tile" data-modal="streak"><div class="e">🔥</div><div class="t">حضور 7 أيام</div><div class="d" id="tileStreak">يوم 1</div></button>
+        <button class="tile" data-modal="gifts"><div class="e">🎁</div><div class="t">الهدايا</div><div class="d" id="tileGifts">جاهزة</div></button>
+        <button class="tile" data-modal="invite"><div class="e">👥</div><div class="t">ادعو أصدقاءك</div><div class="d">+50 💎</div></button>
+        <button class="tile" data-modal="friends"><div class="e">🤝</div><div class="t">الأصدقاء</div><div class="d">هدايا يومية</div></button>
+        <button class="tile" data-modal="settings"><div class="e">⚙️</div><div class="t">الإعدادات</div><div class="d">صوت وحفظ</div></button>
+      </div>
+      <div class="h2"><h3>📋 المهام اليومية</h3><small id="taskCount">0/5</small></div>
+      <div id="taskList"></div>
+    </div>
+
+    <div class="hide" id="rewardsPanel">
+      <div class="grid2">
+        <button class="btn" style="padding:16px" data-modal="wheel">🎡 عجلة الحظ</button>
+        <button class="btn ghost" style="padding:16px" data-modal="streak">🔥 حضور 7 أيام</button>
+        <button class="btn ghost" style="padding:16px" data-modal="gifts">🎁 الهدايا</button>
+        <button class="btn ghost" style="padding:16px" data-modal="invite">👥 الدعوات</button>
+      </div>
+      <div class="h2"><h3>🏅 إنجازاتك</h3></div>
+      <div class="card" id="achBox"></div>
+    </div>
+  </section>
+</main>
+
+<div class="taxbar hide" id="taxBar">
+  <div class="in">
+    <span style="font-size:19px">🧾</span>
+    <div style="flex:1">
+      <div style="font-size:11px;font-weight:800">ضريبة الثروة: <span class="mono" id="taxAmt">0</span> ج.م</div>
+      <div class="small" style="color:#dc2626">غرامة التأجيل ×<span class="mono" id="taxFine">1</span> — باقي <span class="mono" id="taxTime">60</span> ث</div>
+    </div>
+    <button class="btn" id="payTax" style="padding:7px 11px">سداد</button>
+    <button class="btn ghost" id="delayTax" style="padding:7px 9px">تأجيل</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <button class="on" data-view="tap"><span class="e">💰</span>الضغط</button>
+    <button data-view="ups"><span class="e">⚡</span>الترقيات</button>
+    <button data-view="markets"><span class="e">💱</span>الأسواق</button>
+    <button data-view="biz"><span class="e">🏢</span>الشركات</button>
+    <button data-view="social"><span class="e">🏆</span>المجتمع</button>
+  </div>
+</nav>
+
+<div class="modal" id="m-settings"><div class="sheet">
+  <h3>⚙️ الإعدادات</h3>
+  <p>تحكم كامل في اللعبة.</p>
+  <div class="switch"><span>🔊 المؤثرات الصوتية</span><div class="tog on" id="togSound"></div></div>
+  <div class="switch"><span>📳 الاهتزاز</span><div class="tog on" id="togVibrate"></div></div>
+  <div class="switch"><span>✨ المؤثرات البصرية</span><div class="tog on" id="togFx"></div></div>
+  <div class="kv"><span>الاسم</span><b id="setName">زائر</b></div>
+  <div class="kv"><span>رقم البطاقة</span><b id="setCard">—</b></div>
+  <div class="kv"><span>إجمالي الضغطات</span><b id="setTaps">0</b></div>
+  <div class="kv"><span>إجمالي الأرباح</span><b id="setEarned">0</b></div>
+  <div class="grid2" style="margin-top:14px">
+    <button class="btn ghost" id="btnExport">💾 نسخة احتياطية</button>
+    <button class="btn ghost" id="btnReset" style="color:#dc2626">🗑️ إعادة البدء</button>
+  </div>
+  <button class="btn ghost" style="width:100%;margin-top:10px" data-close>إغلاق</button>
+</div></div>
+
+<div class="modal" id="m-wheel"><div class="sheet">
+  <h3>🎡 عجلة الحظ</h3><p>لفة مجانية كل 10 دقايق، أو بلفة بـ25 💎.</p>
+  <div class="wheel-wrap"><div class="wheel-pin">▼</div><div class="wheel" id="wheel"></div><div class="wheel-hub">لف</div></div>
+  <button class="btn" style="width:100%;margin-top:12px" id="spinBtn">لف العجلة</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-close>إغلاق</button>
+</div></div>
+
+<div class="modal" id="m-streak"><div class="sheet">
+  <h3>🔥 حضور 7 أيام</h3><p>ادخل كل يوم وخد مكافأة أكبر من اللي قبلها.</p>
+  <div class="grid3" id="streakGrid"></div>
+  <button class="btn" style="width:100%;margin-top:12px" id="claimStreak">استلم مكافأة اليوم</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-close>إغلاق</button>
+</div></div>
+
+<div class="modal" id="m-gifts"><div class="sheet">
+  <h3>🎁 الهدايا</h3><p>هدايا مجانية كل شوية، وهدايا من الأصدقاء.</p>
+  <div id="giftList"></div>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-close>إغلاق</button>
+</div></div>
+
+<div class="modal" id="m-invite"><div class="sheet">
+  <h3>👥 ادعو أصدقاءك</h3><p>كل صاحب يدخل من لينكك بياخد 25 💎 وانت بتاخد 50 💎 + 5% من أرباحه.</p>
+  <div class="card" style="padding:11px"><div class="small muted">لينك الدعوة</div>
+    <div class="mono" id="inviteLink" style="font-size:10.5px;word-break:break-all;margin-top:4px">—</div></div>
+  <div class="grid2" style="margin-top:10px">
+    <button class="btn" id="btnCopyInvite">📋 انسخ</button>
+    <button class="btn ghost" id="btnShareInvite">📤 شارك</button>
+  </div>
+  <div class="kv" style="margin-top:12px"><span>أصدقاء انضموا</span><b id="inviteCount">0</b></div>
+  <button class="btn ghost" style="width:100%;margin-top:10px" data-close>إغلاق</button>
+</div></div>
+
+<div class="modal" id="m-friends"><div class="sheet">
+  <h3>🤝 الأصدقاء</h3><p>ابعت واستلم هدايا يومية من أصدقائك.</p>
+  <div id="friendList"></div>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-close>إغلاق</button>
+</div></div>
+
+<div class="modal" id="m-stage"><div class="sheet center">
+  <div style="font-size:50px" id="stageIcon">🏆</div>
+  <h3 id="stageUpTitle">مرحلة جديدة!</h3>
+  <p id="stageUpBody">—</p>
+  <div class="card" style="padding:12px"><div class="small muted">الثيم الجديد</div>
+    <div style="font-weight:900;margin-top:2px" id="stageUpTheme">—</div></div>
+  <button class="btn" style="width:100%;margin-top:12px" data-close>يلا نكمل</button>
+</div></div>
+
+<div class="modal" id="m-share"><div class="sheet center">
+  <h3>📤 رتبتك في السوق</h3><p>صورة ببطاقة رتبتك — نزّلها وشاركها.</p>
+  <canvas id="shareCanvas" width="600" height="600" style="width:100%;border-radius:18px;border:1px solid var(--line)"></canvas>
+  <button class="btn" style="width:100%;margin-top:12px" id="btnDownloadShare">⬇️ نزّل الصورة</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-close>إغلاق</button>
+</div></div>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pad=n=>String(n).padStart(2,'0');
+
+function fmt(n){
+  if(!isFinite(n)) n=0;
+  const s=n<0?'-':''; n=Math.abs(n);
+  if(n<1000) return s+Math.floor(n).toLocaleString('en-US');
+  const u=[[1e12,'تريليون'],[1e9,'مليار'],[1e6,'مليون'],[1e3,'ألف']];
+  for(const [d,t] of u){
+    if(n>=d){ const v=n/d; return s+(v>=100?Math.floor(v):v.toFixed(v>=10?1:2)).toLocaleString('en-US')+' '+t; }
+  }
+  return s+Math.floor(n);
+}
+const fmtExact=n=>Math.floor(n).toLocaleString('en-US');
+
+/* ============ themes (20) ============ */
+const THEMES=[
+ {n:'نعناع النيل المشرق',light:1,bg:'#f4fbf8',a:'#0d9488',a2:'#14b8a6'},
+ {n:'فيروزي الساحل',light:1,bg:'#ecfeff',a:'#0891b2',a2:'#06b6d4'},
+ {n:'أزرق فنتك ساطع',light:1,bg:'#eff6ff',a:'#2563eb',a2:'#3b82f6'},
+ {n:'شمس الذهب الدافئ',light:1,bg:'#fffbeb',a:'#d97706',a2:'#f59e0b'},
+ {n:'مرجان الغروب المشرق',light:1,bg:'#fff5f2',a:'#ea580c',a2:'#fb7185'},
+ {n:'أوركيد ملكي ساطع',light:1,bg:'#faf5ff',a:'#9333ea',a2:'#c026d3'},
+ {n:'ليلة الإنديجو الملكي',bg:'#0f1329',a:'#6366f1',a2:'#38bdf8'},
+ {n:'زمرد الليل الفاخر',bg:'#071a14',a:'#10b981',a2:'#fbbf24'},
+ {n:'ياقوت المحيط العميق',bg:'#061626',a:'#0ea5e9',a2:'#22d3ee'},
+ {n:'وهج الغروب الناري',bg:'#1d0f0b',a:'#f97316',a2:'#facc15'},
+ {n:'جمشت مخملي مضيء',bg:'#160b26',a:'#a855f7',a2:'#e879f9'},
+ {n:'ورد الماس الفوشيا',bg:'#1e0918',a:'#ec4899',a2:'#fb7185'},
+ {n:'شفق الأورورا القطبي',bg:'#061a1e',a:'#14b8a6',a2:'#2dd4bf'},
+ {n:'قرمزي الياقوت الملكي',bg:'#1e070e',a:'#f43f5e',a2:'#fde047'},
+ {n:'كهرمان الصحراء الملكي',bg:'#1a1106',a:'#f59e0b',a2:'#fde68a'},
+ {n:'زمرد النيل الأسطوري',bg:'#03150e',a:'#059669',a2:'#34d399'},
+ {n:'حمم البركان الذهبية',bg:'#1a0605',a:'#ef4444',a2:'#fbbf24'},
+ {n:'سُدُم المجرة الكونية',bg:'#0b0820',a:'#8b5cf6',a2:'#22d3ee'},
+ {n:'تاج الألماس القطبي',bg:'#07121e',a:'#38bdf8',a2:'#e0f2fe'},
+ {n:'عرش الأوبسيديان والذهب',bg:'#07060a',a:'#eab308',a2:'#fef08a'}
+];
+
+const STAGES=[
+ {n:'البداية النقية',need:0,e:'🌱',u:'فتح البطاقة البنكية + حماس الضغط x3.2 + أولى الترقيات'},
+ {n:'شرارة الكسب',need:500,e:'⚡',u:'بوت النقر الذكي + أخبار السوق ومتجر VIP'},
+ {n:'بوابة الأسواق',need:2500,e:'💼',u:'مكتب الذهب والعملات + المهام اليومية الخمسة'},
+ {n:'تاجر الذهب والعملات',need:12000,e:'🪙',u:'أسئلة الذكاء المالي + القروض والبنك المركزي'},
+ {n:'صائد الصفقات',need:50000,e:'🎯',u:'بطاقة برونزية + البورصة العالمية وساحة المتصدرين'},
+ {n:'اقتحام البورصة',need:180000,e:'📈',u:'مكالمات المشاهير + تأسيس شركتك + الكلانات'},
+ {n:'مؤسس الشركات',need:600000,e:'🏢',u:'ألوان الليل الفاخرة + تحديات الأزمات الكبرى'},
+ {n:'نادي الملايين',need:2.5e6,e:'💰',u:'مشاريع كبرى + مضاعفات الكلان والمقر الإداري'},
+ {n:'حوت السوق المصري',need:12e6,e:'🦈',u:'البطاقة البلاتينية والتوسع الإقليمي'},
+ {n:'قطب الأعمال',need:55e6,e:'🏙️',u:'توسعات كبرى + فروع المحافظات'},
+ {n:'برج العاصمة',need:250e6,e:'🗼',u:'بطاقة تيتانيوم + كاش باك 16% ودرع استثماري'},
+ {n:'الملياردير الصاعد',need:1.2e9,e:'💎',u:'نادي المليارديرات + صناديق ضخمة'},
+ {n:'صانع الأسواق',need:5e9,e:'🦅',u:'وورلد إيليت + سيطرة على البورصة'},
+ {n:'إمبراطور الجنيه',need:25e9,e:'👑',u:'البطاقة الماسية + الصندوق السيادي'},
+ {n:'سندات السيادة',need:100e9,e:'🏛️',u:'تجاوز 100 مليار + بطاقة السيادة الزمردية'},
+ {n:'بنك النيل الإمبراطوري',need:450e9,e:'🌍',u:'بطاقة النيل الملكية + مشاريع قارية'},
+ {n:'عاصمة المال العالمية',need:2e12,e:'🔥',u:'الإمبراطورية السوداء + كاش باك 35%'},
+ {n:'إمبراطور التريليونات',need:18e12,e:'🌌',u:'الاحتياطي المركزي العالمي'},
+ {n:'سيد الاحتياطي الدولي',need:75e12,e:'☄️',u:'مضاعفات ملكية قصوى'},
+ {n:'الأسطورة الخالدة',need:250e12,e:'🏆',u:'القمة: كاش باك 35%'}
+];
+
+const TIERS=[
+ {n:'كلاسيك ميزة',at:0,cb:0,g:'linear-gradient(140deg,#0d4a43,#115e59 55%,#0f3936)'},
+ {n:'البرونزية',at:75e3,cb:.01,g:'linear-gradient(140deg,#6b3a1e,#925027 60%,#5a2f18)'},
+ {n:'الذهبية',at:550e3,cb:.03,g:'linear-gradient(140deg,#9a6b17,#c9972b 60%,#7d5510)'},
+ {n:'البلاتينية',at:14e6,cb:.06,g:'linear-gradient(140deg,#334155,#64748b 60%,#26313f)'},
+ {n:'تيتانيوم',at:380e6,cb:.10,g:'linear-gradient(140deg,#182230,#34465e 60%,#101820)'},
+ {n:'وورلد إيليت',at:8.5e9,cb:.14,g:'linear-gradient(140deg,#09090b,#2e240e 60%,#050505)'},
+ {n:'رويال ماسية',at:95e9,cb:.19,g:'linear-gradient(140deg,#070b18,#13294b 60%,#05070f)'},
+ {n:'السيادية الزمردية',at:650e9,cb:.24,g:'linear-gradient(140deg,#022c22,#065f46 60%,#01170f)'},
+ {n:'النيل الإمبراطورية',at:2.8e12,cb:.29,g:'linear-gradient(140deg,#1e1038,#3b1d6a 60%,#120a22)'},
+ {n:'الإمبراطورية السوداء',at:12e12,cb:.35,g:'linear-gradient(140deg,#030305,#1c1406 60%,#000000)'}
+];
+
+const UPGRADES=[
+ {id:'tap',n:'تطوير قوة الضغطة',e:'👆',base:25,g:1.15,val:2.2,type:'tap',ds:'+2.2 ج.م لكل ضغطة',unlock:0},
+ {id:'bot',n:'بوت النقر الذكي',e:'🤖',base:3200,g:5.4,val:1,type:'bot',ds:'ضغطة تلقائية كل ثانية',unlock:500,max:5},
+ {id:'cert',n:'شهادات الادخار',e:'📜',base:900,g:1.17,val:6,type:'ips',ds:'+6 ج.م/ث (فايدة 27%)',unlock:0},
+ {id:'drop',n:'دروبشيبينغ',e:'📦',base:2500,g:1.18,val:21,type:'ips',ds:'+21 ج.م/ث',unlock:2500},
+ {id:'tower',n:'أبراج العقارات',e:'🏙️',base:25000,g:1.19,val:520,type:'ips',ds:'+520 ج.م/ث',unlock:12000},
+ {id:'hedge',n:'صندوق التحوط',e:'💼',base:900000,g:1.20,val:14500,type:'ips',ds:'+14,500 ج.م/ث',unlock:250e6},
+ {id:'liq',n:'غرفة عمليات السيولة',e:'💧',base:25e6,g:1.21,val:82000,type:'ips',ds:'+82,000 ج.م/ث',unlock:5e9},
+ {id:'emp',n:'مكتب الإمبراطورية',e:'🏛️',base:50e9,g:1.22,val:65e6,type:'ips',ds:'+65 مليون ج.م/ث',unlock:2e12}
+];
+
+const STOCKS=[
+ {id:'aplx',n:'أبليكس',t:'APLX',base:12000,vol:.052,fee:.018,e:'🍎'},
+ {id:'mcrs',n:'ماكروسوفت',t:'MCRS',base:35000,vol:.055,fee:.018,e:'💻'},
+ {id:'gogl',n:'جوجول',t:'GOGL',base:115000,vol:.058,fee:.019,e:'🔎'},
+ {id:'amzx',n:'أمازون',t:'AMZX',base:380000,vol:.06,fee:.02,e:'📦'},
+ {id:'meto',n:'ميتو',t:'METO',base:1450000,vol:.065,fee:.021,e:'🌐'},
+ {id:'tslo',n:'تسلو',t:'TSLO',base:5800000,vol:.07,fee:.022,e:'🚗'},
+ {id:'nvdo',n:'نفيديو',t:'NVDO',base:25e6,vol:.075,fee:.022,e:'🎮'},
+ {id:'tsmx',n:'تسمكس',t:'TSMX',base:105e6,vol:.078,fee:.023,e:'🔧'},
+ {id:'armk',n:'أرامكو',t:'ARMK',base:410e6,vol:.08,fee:.023,e:'🛢️'},
+ {id:'lvmx',n:'إل في إم إكس',t:'LVMX',base:1.55e9,vol:.082,fee:.024,e:'👜'},
+ {id:'oia',n:'أوبن آي إيه',t:'OIA',base:5.2e9,vol:.088,fee:.025,e:'🧠'},
+ {id:'spxo',n:'سبيسو إكس',t:'SPXO',base:14e9,vol:.095,fee:.026,e:'🚀'},
+ {id:'brkx',n:'بيركشاير إكس',t:'BRKX',base:30e9,vol:.07,fee:.024,e:'🏦'},
+ {id:'blrk',n:'بلاك روكّ',t:'BLRK',base:65e9,vol:.102,fee:.027,e:'🖤'}
+];
+
+const CELEBS=[
+ {n:'كابتن حسام',e:'⚽',w:200e3,rw:0},
+ {n:'الشيف نونا',e:'👩‍🍳',w:450e3,rw:0},
+ {n:'مستر بيبو',e:'🎤',w:900e3,rw:280e3},
+ {n:'الدكتور عادل',e:'🩺',w:1.8e6,rw:0},
+ {n:'الملك رامي',e:'👑',w:4.2e6,rw:700e3},
+ {n:'مهندسة سلمى',e:'🛠️',w:9.5e6,rw:0},
+ {n:'تاجر الإسكندرية',e:'⚓',w:22e6,rw:1.6e6},
+ {n:'شيخ العقارات',e:'🏙️',w:48e6,rw:0},
+ {n:'زيزو رجل الأعمال',e:'🎩',w:120e6,rw:4e6},
+ {n:'عائلة النور',e:'🌟',w:320e6,rw:0},
+ {n:'أمير الصحراء',e:'🐎',w:850e6,rw:12e6},
+ {n:'عملاق النيل',e:'🌊',w:2.4e9,rw:0},
+ {n:'ملك البورصة',e:'📈',w:7e9,rw:35e6},
+ {n:'أسطورة السوق',e:'🐉',w:20e9,rw:0},
+ {n:'سلطان المال',e:'💎',w:35e9,rw:90e6}
+];
+
+const RANKS=[
+ {n:'بائع مبتدئ',at:0,e:'🧺'},{n:'رجل أعمال صاعد',at:1e5,e:'💼'},
+ {n:'مليونير عصامي',at:1e6,e:'💰'},{n:'مستثمر محترف',at:10e6,e:'📊'},
+ {n:'قطب اقتصادي',at:100e6,e:'🏛️'},{n:'حوت السوق',at:1e9,e:'🐋'},
+ {n:'أسطورة المال',at:20e9,e:'💎'},{n:'سلطان سوق العرب',at:500e9,e:'🐉'}
+];
+
+const NEWS=[
+ 'الذهب يسجل أعلى مستوى في 3 أشهر بعد قرار البنك المركزي',
+ 'البورصة ترتفع 2.4% مدفوعة بأسهم التكنولوجيا',
+ 'الدولار يستقر أمام الجنيه عند منتصف التعاملات',
+ 'طلب قياسي على شهادات الادخار الجديدة من الأفراد',
+ 'شركات اللاعبين تضيف 1200 وظيفة جديدة هذا الشهر',
+ 'مكتب التداول يعلن خصم 10% على العمولات اليوم',
+ 'الضرائب تعلن تسهيلات جديدة للمشروعات الصغيرة',
+ 'حوت السوق يشتري حصة كبيرة في قطاع الطاقة',
+ 'العقارات التجارية تسجل أعلى مبيعات منذ 2019',
+ 'مستثمرو الجيل الجديد يفضلون الذهب على الأسهم',
+ 'صندوق التحوط يحقق أرباحًا قياسية في الربع الأخير',
+ 'إقبال كبير على قروض السيولة السريعة هذا الأسبوع'
+];
+
+const TASKS=[
+ {id:'tap100',t:'اضغط 100 ضغطة',need:100,g:15,m:0},
+ {id:'buy3',t:'اشتري 3 ترقيات',need:3,g:10,m:5000},
+ {id:'spin',t:'لف عجلة الحظ مرة',need:1,g:10,m:0},
+ {id:'paytax',t:'سدّد ضريبة الثروة',need:1,g:12,m:0},
+ {id:'trade',t:'اعمل صفقة ذهب أو سهم',need:1,g:20,m:0}
+];
+
+const VIP=[
+ {n:'تصريح الحوت الشهري',c:50,i:.25,cb:.02},
+ {n:'بلاك VIP',c:80,i:.5,cb:.05},
+ {n:'باقة Tycoon',c:120,i:.8,cb:.08,tax:.85},
+ {n:'حزمة الإمبراطور الأسطورية',c:200,i:1.3,cb:.12,tax:.8}
+];
+
+const CLANS=[
+ {id:'c1',n:'تجار الإسكندرية',e:'⚓',b:.10,mem:1284},
+ {id:'c2',n:'حيتان القاهرة',e:'🐋',b:.18,mem:842},
+ {id:'c3',n:'أبناء الصعيد',e:'🌾',b:.15,mem:610},
+ {id:'c4',n:'سوق الشرقية',e:'🛒',b:.12,mem:433}
+];
+
+const LOANS=[
+ {n:'سيولة سريعة',rate:.07,dur:180,min:20e3,cap:.65},
+ {n:'قرض المغامرين',rate:.11,dur:210,min:250e3,cap:1.4},
+ {n:'مغامرة المليارديرات',rate:.16,dur:240,min:5e6,cap:2.6}
+];
+
+const TAXB=[
+ {n:'إعفاء روّاد البداية',at:0,ex:250e3,rate:0,op:0},
+ {n:'الأولى (تاجر صاعد)',at:250e3,ex:300e3,rate:.0018,op:.05},
+ {n:'الثانية (مستثمر)',at:4e6,ex:2.2e6,rate:.0032,op:.10},
+ {n:'الثالثة (حوت سوق)',at:60e6,ex:20e6,rate:.0052,op:.16},
+ {n:'الرابعة (ملياردير)',at:1e9,ex:280e6,rate:.0078,op:.24},
+ {n:'الخامسة (إمبراطور)',at:25e9,ex:4.5e9,rate:.011,op:.32},
+ {n:'السيادية (تريليونير)',at:400e9,ex:50e9,rate:.015,op:.40}
+];
+
+/* ============ state ============ */
+const KEY='souq_al_arab_v2';
+let S=null;
+function fresh(){
+  return {v:2,name:'زائر',gems:25,balance:0,earned:0,taps:0,stage:0,
+    ups:{tap:0,bot:0,cert:0,drop:0,tower:0,hedge:0,liq:0,emp:0},
+    gold:{own:0,price:4000,hist:[4000]}, fx:{own:0,price:48.6,hist:[48.6]},
+    stocks:{},px:{},hist:{},
+    tax:{due:0,fine:1,t:60,next:Date.now()+90000,policy:'balanced'},
+    loan:null,
+    wheel:{last:0}, streak:{day:0,last:''}, tasks:{date:'',done:{},prog:{}},
+    gifts:{last:0}, clan:null, vip:0, company:null,
+    set:{sound:true,vibrate:true,fx:true},
+    log:[], fever:0, lastTap:0, feverEnd:0, best:0, started:Date.now()};
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY); if(!raw) return fresh();
+    const o=JSON.parse(raw), b=fresh(), m=Object.assign(b,o);
+    ['ups','gold','fx','tax','wheel','streak','tasks','gifts','set'].forEach(k=>m[k]=Object.assign(b[k],o[k]||{}));
+    return m;
+  }catch(e){ return fresh(); }
+}
+let saveT=null;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} const p=$('#savePill'); if(p)p.textContent='✓ محفوظ'; }
+function touchSave(){ const p=$('#savePill'); if(p)p.textContent='💾 يحفظ…'; clearTimeout(saveT); saveT=setTimeout(save,900); }
+
+/* ============ audio (WebAudio only) ============ */
+let AC=null;
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+  if(AC.state==='suspended')AC.resume(); return AC; }
+function warmTone(freq,dur=.09,type='triangle',gain=.12,slideTo=null,delay=0){
+  if(!S.set.sound) return; const c=ac(); if(!c) return;
+  const t0=c.currentTime+delay, o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter();
+  o.type=type; o.frequency.setValueAtTime(freq,t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40,slideTo),t0+dur);
+  f.type='lowpass'; f.frequency.value=2400;
+  g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(gain,t0+.006);
+  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(f); f.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+.02);
+}
+const SFX={
+  click(lvl){ warmTone(349+Math.min(5,Math.floor(lvl/20))*58,.07,'triangle',.09); },
+  crit(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>warmTone(f,.1,'triangle',.10,null,i*.026)); },
+  buy(){ [587.33,739.99,880,1174.66].forEach((f,i)=>warmTone(f,.09,'triangle',.09,null,i*.05)); },
+  err(){ warmTone(225,.15,'sawtooth',.09,155); },
+  menu(){ warmTone(440,.06,'sine',.06); },
+  close(){ warmTone(440,.09,'sine',.05,370); },
+  unlock(){ [440,554.37,880].forEach((f,i)=>warmTone(f,.11,'triangle',.09,null,i*.075)); },
+  celebrate(){ [392,493.88,587.33,783.99,987.77].forEach((f,i)=>warmTone(f,.13,'triangle',.09,null,i*.06)); },
+  fever(){ [349.23,440,523.25,698.46,880].forEach((f,i)=>warmTone(f,.12,'triangle',.10,null,i*.07)); },
+  wheel(){ warmTone(520,.044,'square',.05,240); },
+  gift(){ [440,554.37,659.25,880].forEach((f,i)=>warmTone(f,.1,'sine',.08,null,i*.06)); },
+  stage(){ [392,493.88,587.33,783.99].forEach((f,i)=>warmTone(f,.16,'triangle',.10,null,i*.09)); },
+  alarm(){ [230,205,175].forEach((f,i)=>warmTone(f,.22,'sawtooth',.09,null,i*.16)); }
+};
+
+/* ============ helpers ============ */
+function toast(msg,kind=''){
+  const t=document.createElement('div'); t.className='toast '+kind; t.textContent=msg;
+  $('#toasts').appendChild(t); setTimeout(()=>t.remove(),3300);
+}
+function buzz(ms=12){ if(S.set.vibrate&&navigator.vibrate) try{navigator.vibrate(ms);}catch(e){} }
+function logAdd(icon,text){ S.log.unshift({t:Date.now(),icon,text}); if(S.log.length>40)S.log.length=40; }
+
+/* ============ derived ============ */
+const stageMult=()=>Math.pow(1.9,S.stage);
+const vipB=()=>S.vip?VIP[S.vip-1].i:0;
+const clanB=()=>S.clan?(CLANS.find(c=>c.id===S.clan)||{}).b||0:0;
+const compB=()=>S.company?0.1*S.company.count:0;
+function tier(){ let t=TIERS[0]; for(const x of TIERS) if(S.balance>=x.at) t=x; return t; }
+function tapPower(){
+  let base=1;
+  for(const u of UPGRADES) if(u.type==='tap') base+=S.ups[u.id]*u.val;
+  return Math.max(1,Math.floor(base*Math.pow(1.55,S.stage)*(1+vipB()+clanB()+compB())));
+}
+function portfolio(){ let v=0; for(const s of STOCKS){ const h=S.stocks[s.id]; if(h&&h.q) v+=h.q*(S.px[s.id]||s.base); } return v; }
+function goldVal(){ return S.gold.own*S.gold.price; }
+function netWorth(){ return S.balance+portfolio()+goldVal()+(S.company?S.company.count*250000:0); }
+function ipsRaw(){
+  let sum=0;
+  for(const u of UPGRADES) if(u.type==='ips') sum+=S.ups[u.id]*u.val;
+  let div=0;
+  for(const s of STOCKS){ const h=S.stocks[s.id]; if(h&&h.q) div+=h.q*(S.px[s.id]||s.base)*0.00002; }
+  return sum*Math.pow(2.1,S.stage)*(1+vipB()+clanB()+compB())+div;
+}
+function cashback(){ return tier().cb+(S.vip?VIP[S.vip-1].cb:0); }
+function rank(){ let r=RANKS[0],i=0; RANKS.forEach((x,k)=>{ if(netWorth()>=x.at){r=x;i=k;} }); return {r,next:RANKS[i+1]||null}; }
+function taxBracket(){ let t=TAXB[0]; for(const x of TAXB) if(netWorth()>=x.at) t=x; return t; }
+
+/* ============ theme ============ */
+function applyTheme(){
+  const t=THEMES[S.stage]||THEMES[0], r=document.documentElement.style;
+  document.documentElement.dataset.themeStage=S.stage;
+  r.setProperty('--bg',t.bg);
+  r.setProperty('--accent',t.a); r.setProperty('--accent2',t.a2);
+  r.setProperty('--btn-grad','linear-gradient(160deg,'+t.a2+','+t.a+')');
+  r.setProperty('--glow',hexA(t.a,.42));
+  if(t.light){
+    r.setProperty('--surface','#ffffff'); r.setProperty('--surface3','rgba(15,23,42,.045)');
+    r.setProperty('--line','rgba(15,23,42,.10)'); r.setProperty('--line-strong','rgba(15,23,42,.18)');
+    r.setProperty('--text','#0f172a'); r.setProperty('--text2','#334155'); r.setProperty('--muted','#64748b');
+    r.setProperty('--nav-bg','rgba(255,255,255,.92)'); r.setProperty('--marquee-bg','rgba(15,23,42,.05)');
+    r.setProperty('--on-accent','#ffffff');
+    r.setProperty('--shadow','0 14px 34px -20px rgba(15,23,42,.35)');
+    document.querySelector('meta[name=theme-color]').setAttribute('content',t.bg);
+  }else{
+    r.setProperty('--surface','rgba(255,255,255,.055)'); r.setProperty('--surface3','rgba(255,255,255,.08)');
+    r.setProperty('--line','rgba(255,255,255,.12)'); r.setProperty('--line-strong','rgba(255,255,255,.2)');
+    r.setProperty('--text','#f8fafc'); r.setProperty('--text2','#cbd5e1'); r.setProperty('--muted','#94a3b8');
+    r.setProperty('--nav-bg','rgba(10,12,24,.92)'); r.setProperty('--marquee-bg','rgba(255,255,255,.06)');
+    r.setProperty('--on-accent','#ffffff');
+    r.setProperty('--shadow','0 18px 40px -22px rgba(0,0,0,.85)');
+    document.querySelector('meta[name=theme-color]').setAttribute('content',t.bg);
+  }
+  const tn=$('#themeName'); if(tn) tn.textContent=t.n;
+  const bc=$('#bankCard'); if(bc) bc.style.background=tier().g;
+}
+function hexA(hex,a){
+  const h=hex.replace('#',''); const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);
+  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+
+/* ============ balance & stage ============ */
+function addBal(n){ S.balance+=n; if(n>0) S.earned+=n; checkStage(); }
+function spend(n){ if(S.balance<n) return false; S.balance-=n; touchSave(); return true; }
+function checkStage(){
+  while(S.stage<19 && S.earned>=STAGES[S.stage+1].need){
+    S.stage++; applyTheme(); SFX.stage(); buzz(40);
+    const st=STAGES[S.stage];
+    $('#stageIcon').textContent=st.e;
+    $('#stageUpTitle').textContent='المرحلة '+(S.stage+1)+': '+st.n;
+    $('#stageUpBody').textContent=st.u;
+    $('#stageUpTheme').textContent=THEMES[S.stage].n;
+    openModal('m-stage');
+    S.gems+=5+S.stage*2;
+    logAdd('🏆','وصلت للمرحلة '+(S.stage+1)+' — '+st.n);
+    toast('🏆 مرحلة جديدة: '+st.n,'gold');
+    save();
+  }
+}
+
+/* ============ render ============ */
+function renderStage(){
+  const cur=STAGES[S.stage], next=STAGES[S.stage+1]||null;
+  $('#stageNum').textContent=(S.stage+1)+'/20';
+  $('#stageName').textContent=cur.n;
+  const tr=$('#stageTrack');
+  if(tr.children.length!==20) tr.innerHTML=Array.from({length:20},()=>'<i></i>').join('');
+  [...tr.children].forEach((el,i)=>el.classList.toggle('on',i<=S.stage));
+  const from=cur.need, to=next?next.need:cur.need;
+  const pct=next?clamp((S.earned-from)/(to-from),0,1):1;
+  $('#stageBar').style.width=(pct*100).toFixed(1)+'%';
+  $('#stageNeed').textContent=fmt(S.earned)+' / '+(next?fmt(to):'النهاية');
+  $('#stageLeft').textContent=next?('فاضل '+fmt(Math.max(0,to-S.earned))):'وصلت للقمة';
+  const tb=taxBracket();
+  const chip=$('#taxChip');
+  if(S.tax.due>0){ chip.className='chip bad'; chip.textContent='ضريبة مستحقة'; }
+  else { chip.className='chip ok'; chip.textContent=tb.rate?tb.n:'معفى ضريبياً'; }
+}
+function renderBank(){
+  $('#balance').textContent=fmt(S.balance);
+  $('#ips').textContent=fmt(ipsRaw());
+  $('#cashback').textContent=(cashback()*100).toFixed(0)+'%';
+  $('#tapPower').textContent=fmt(tapPower());
+  $('#tierName').textContent=tier().n;
+  $('#tapValue').textContent='+'+fmt(tapPower());
+  $('#hdrGems').textContent=fmt(S.gems);
+  const bc=$('#bankCard'); if(bc) bc.style.background=tier().g;
+  const cn=$('#cardNum');
+  if(cn.dataset.done!=='1'){
+    const seed=String(Math.abs(Math.floor(S.started/1000))).padStart(8,'0');
+    const num='5241 '+seed.slice(0,4)+' 8890 '+seed.slice(4,8);
+    cn.textContent=num; cn.dataset.done='1'; $('#setCard').textContent=num;
+  }
+  $('#cardHolder').textContent='سوق العرب — '+(S.name==='زائر'?'GUEST':S.name);
+}
+function renderFever(){
+  const now=performance.now(), hot=now<S.feverEnd;
+  const pct=hot?clamp((S.feverEnd-now)/8000,0,1):clamp(S.fever/100,0,1);
+  $('#feverBar').style.width=(pct*100).toFixed(0)+'%';
+  $('#feverMult').textContent='×'+(hot?'3.2':'1.0');
+  $('#comboTxt').textContent=Math.round(pct*100)+'%';
+  $('#feverBox').classList.toggle('hot',hot);
+  $('#tapBtn').classList.toggle('fever',hot);
+  $('#feverHint').textContent=hot?'SIUUU MODE! ضغطك ×3.2':'اضغط بسرعة تملأ شريط الحماس';
+  $('#feverTime').textContent=hot?Math.ceil((S.feverEnd-now)/1000)+' ث':'';
+}
+function renderTicker(){
+  const t=$('#ticker'); if(t.dataset.done) return; t.dataset.done='1';
+  t.innerHTML=NEWS.slice(0,6).map(n=>'<span>'+n+'</span>').join('<b> • </b>');
+}
+function renderUps(sel){
+  const box=$(sel); if(!box) return;
+  box.innerHTML='';
+  const list=sel==='#quickUps'?UPGRADES.filter(u=>S.earned>=u.unlock).slice(-3).reverse():UPGRADES;
+  list.forEach(u=>{
+    const lv=S.ups[u.id], cost=Math.floor(u.base*Math.pow(u.g,lv));
+    const locked=S.earned<u.unlock, maxed=u.max&&lv>=u.max;
+    const el=document.createElement('div');
+    el.className='up'+(locked?' locked':'');
+    el.innerHTML='<div class="ic">'+u.e+'</div>'+
+      '<div class="info"><div class="nm">'+u.n+' <span class="lv">×'+lv+'</span></div>'+
+      '<div class="ef">'+u.ds+'</div></div>'+
+      '<button class="buy '+(u.id==='bot'?'bot ':'')+(locked||maxed||S.balance<cost?'no':'')+'" '+(locked||maxed||S.balance<cost?'disabled':'')+'>'+
+      (locked?('🔒 '+fmt(u.unlock)):maxed?('مكتمل'):('شراء<span class="c">'+fmt(cost)+'</span>'))+'</button>';
+    if(!locked&&!maxed){ el.querySelector('button').onclick=()=>buyUp(u,cost); }
+    box.appendChild(el);
+  });
+  const c=UPGRADES.reduce((a,u)=>a+S.ups[u.id],0);
+  if($('#upsCount')) $('#upsCount').textContent=c+' ترقية';
+  if($('#upsCount2')) $('#upsCount2').textContent=c+' ترقية';
+}
+function buyUp(u,cost){
+  if(!spend(cost)){ SFX.err(); toast('الرصيد مش كفاية','bad'); return; }
+  S.ups[u.id]++; SFX.buy(); buzz(8);
+  logAdd(u.e,'ترقية '+u.n+' ×'+S.ups[u.id]);
+  prog('buy3');
+  renderUps('#quickUps'); renderUps('#allUps'); renderBank(); renderStage(); touchSave();
+}
+
+/* ============ tapping ============ */
+function doTap(x,y){
+  const now=performance.now();
+  const fast=(now-S.lastTap)<900;
+  S.lastTap=now;
+  if(fast) S.fever=Math.min(100,S.fever+4.2); else S.fever=Math.max(0,S.fever-1);
+  if(S.fever>=100 && now>S.feverEnd){
+    S.feverEnd=now+8000; S.fever=100; SFX.fever();
+    toast('🔥 SIUUU MODE! ضغطك ×3.2','gold');
+  }
+  const hot=now<S.feverEnd;
+  const crit=Math.random()<0.09;
+  let gain=tapPower()*(hot?3.2:1)*(crit?3:1);
+  addBal(gain); S.taps++;
+  prog('tap100');
+  if(crit){ SFX.crit(); buzz(20); } else SFX.click(S.fever);
+  if(S.set.fx) fx(gain,crit,x,y);
+  renderBank(); renderStage(); renderFever();
+  if(S.taps%25===0) touchSave();
+}
+function fx(v,crit,x,y){
+  const zone=$('#tapZone'), r=zone.getBoundingClientRect();
+  const px=(x??r.width/2+zone.offsetLeft)-r.left, py=(y??r.height/2+zone.offsetTop)-r.top;
+  const el=document.createElement('div');
+  el.className='float'+(crit?' crit':''); el.textContent='+'+fmt(v)+(crit?'!':'');
+  el.style.left=(px-10)+'px'; el.style.top=(py-8)+'px';
+  el.style.setProperty('--dx',rnd(-24,24).toFixed(0)+'px');
+  zone.appendChild(el); setTimeout(()=>el.remove(),860);
+  const rp=document.createElement('div'); rp.className='ripple';
+  rp.style.left=(px-10)+'px'; rp.style.top=(py-10)+'px';
+  zone.appendChild(rp); setTimeout(()=>rp.remove(),560);
+  if(crit){ const cr=document.createElement('div'); cr.className='critring';
+    cr.style.left=(px-20)+'px'; cr.style.top=(py-20)+'px'; zone.appendChild(cr); setTimeout(()=>cr.remove(),540); }
+  const n=crit?10:4;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('div'); s.className='spark';
+    s.style.left=px+'px'; s.style.top=py+'px';
+    s.style.setProperty('--sx',rnd(-70,70).toFixed(0)+'px');
+    s.style.setProperty('--sy',rnd(-80,-10).toFixed(0)+'px');
+    zone.appendChild(s); setTimeout(()=>s.remove(),520);
+  }
+  if(zone.querySelectorAll('.float').length>14) zone.querySelectorAll('.float').forEach((e,i)=>{if(i<7)e.remove();});
+}
+
+/* ============ tax ============ */
+function taxTick(dt){
+  const now=Date.now(), tb=taxBracket();
+  if(S.tax.due<=0){
+    if(now>S.tax.next && tb.rate>0){
+      const policyM={balanced:1,expand:1.32,shield:.8}[S.tax.policy]||1;
+      const cash=Math.max(0,S.balance-(tb.ex+goldVal()*0.45));
+      const due=(cash*tb.rate+ipsRaw()*tb.op*60)*policyM*(S.vip&&VIP[S.vip-1].tax?VIP[S.vip-1].tax:1);
+      if(due>1){ S.tax.due=due; S.tax.t=60; S.tax.fine=1; S.tax.next=now+90000;
+        SFX.alarm(); toast('🧾 ضريبة الثروة: '+fmt(due)+' ج.م','bad'); }
+      else S.tax.next=now+90000;
+    }
+  }else{
+    S.tax.t-=dt;
+    if(S.tax.t<=0){
+      S.tax.fine=+(1+Math.floor(-S.tax.t/20)*0.5).toFixed(1);
+      if(S.tax.t<-80){
+        const amt=S.tax.due*S.tax.fine;
+        S.balance-=amt;
+        logAdd('⚠️','غرامة تهرب ضريبي '+fmt(amt));
+        toast('⚠️ خصم غرامة تهرب ضريبي '+fmt(amt)+' ج.م','bad');
+        S.tax.due=0; S.tax.fine=1; S.tax.next=Date.now()+120000;
+      }
+    }
+  }
+  const bar=$('#taxBar');
+  if(S.tax.due>0){
+    bar.classList.remove('hide');
+    $('#taxAmt').textContent=fmt(S.tax.due*S.tax.fine);
+    $('#taxFine').textContent=S.tax.fine;
+    $('#taxTime').textContent=Math.max(0,Math.ceil(S.tax.t));
+  } else bar.classList.add('hide');
+}
+function payTax(){
+  if(S.tax.due<=0) return;
+  const amt=S.tax.due*S.tax.fine;
+  S.balance-=amt; logAdd('🧾','سدّدت ضريبة '+fmt(amt));
+  toast('✅ سدّدت الضريبة ('+fmt(amt)+' ج.م)','good');
+  S.tax.due=0; S.tax.fine=1; S.tax.t=0; S.tax.next=Date.now()+90000;
+  prog('paytax'); SFX.celebrate(); touchSave(); renderBank(); renderStage();
+}
+function delayTax(){
+  if(S.tax.due<=0) return;
+  S.tax.t+=45; SFX.menu(); toast('⏳ أجّلت الضريبة 45 ثانية — الغرامة بتزيد','');
+}
+
+/* ============ markets ============ */
+function marketTick(){
+  S.gold.price=Math.max(1200,S.gold.price*(1+rnd(-.011,.0115)));
+  S.fx.price=Math.max(20,S.fx.price*(1+rnd(-.005,.0052)));
+  S.gold.hist.push(S.gold.price); if(S.gold.hist.length>60)S.gold.hist.shift();
+  S.fx.hist.push(S.fx.price); if(S.fx.hist.length>60)S.fx.hist.shift();
+  if($('#view-markets').classList.contains('on')) renderMarkets();
+}
+function chart(cv,hist,color){
+  if(!cv) return; const dpr=window.devicePixelRatio||1, w=cv.clientWidth||300, h=130;
+  if(cv.width!==Math.floor(w*dpr)){cv.width=Math.floor(w*dpr);cv.height=Math.floor(h*dpr);}
+  const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+  if(hist.length<2) return;
+  const mn=Math.min(...hist), mx=Math.max(...hist), rg=(mx-mn)||1;
+  const y=v=>h-8-((v-mn)/rg)*(h-20);
+  c.beginPath(); hist.forEach((v,i)=>{ const x=(i/(hist.length-1))*w; i?c.lineTo(x,y(v)):c.moveTo(x,y(v)); });
+  c.lineTo(w,h); c.lineTo(0,h); c.closePath();
+  const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,color+'55'); g.addColorStop(1,color+'00');
+  c.fillStyle=g; c.fill();
+  c.beginPath(); hist.forEach((v,i)=>{ const x=(i/(hist.length-1))*w; i?c.lineTo(x,y(v)):c.moveTo(x,y(v)); });
+  c.strokeStyle=color; c.lineWidth=2; c.lineJoin='round'; c.stroke();
+  c.beginPath(); c.arc(w-1,y(hist[hist.length-1]),3.2,0,7); c.fillStyle=color; c.fill();
+}
+function renderMarkets(){
+  const g=S.gold,f=S.fx;
+  const gch=g.hist.length>2?((g.price-g.hist[0])/g.hist[0]*100):0;
+  const fch=f.hist.length>2?((f.price-f.hist[0])/f.hist[0]*100):0;
+  $('#goldPrice').textContent=fmtExact(g.price)+' ج.م';
+  const gc=$('#goldChg'); gc.textContent=(gch>=0?'+':'')+gch.toFixed(2)+'%'; gc.style.color=gch>=0?'#059669':'#dc2626';
+  $('#goldOwn').textContent=g.own+' جم'; $('#goldVal').textContent=fmt(goldVal());
+  chart($('#goldChart'),g.hist,'#d97706');
+  $('#fxPrice').textContent=f.price.toFixed(2)+' ج.م';
+  const fc=$('#fxChg'); fc.textContent=(fch>=0?'+':'')+fch.toFixed(2)+'%'; fc.style.color=fch>=0?'#059669':'#dc2626';
+  $('#fxOwn').textContent=f.own+' $'; $('#fxVal').textContent=fmt(f.own*f.price);
+  chart($('#fxChart'),f.hist,'#2563eb');
+  const nl=$('#newsList');
+  if(nl&&!nl.dataset.done){ nl.dataset.done='1';
+    nl.innerHTML=NEWS.slice(0,8).map((n,i)=>'<div class="row" style="padding:9px"><div class="ic">'+(i%2?'📈':'📰')+'</div><div class="info"><div class="nm" style="font-size:11px;font-weight:600">'+n+'</div></div></div>').join(''); }
+}
+function buyGold(){
+  const budget=S.balance*0.25, q=Math.max(1,Math.floor(budget/S.gold.price));
+  if(!spend(q*S.gold.price)){ SFX.err(); toast('الرصيد مش كفاية','bad'); return; }
+  S.gold.own+=q; SFX.buy(); prog('trade'); logAdd('🥇','اشتريت '+q+' جم ذهب');
+  toast('🥇 اشتريت '+q+' جرام','good'); renderBank(); renderMarkets(); touchSave();
+}
+function sellGold(){
+  if(S.gold.own<1){ SFX.err(); toast('معاكش ذهب','bad'); return; }
+  const v=S.gold.own*S.gold.price; addBal(v); logAdd('🥇','بعت الذهب بـ'+fmt(v));
+  S.gold.own=0; SFX.buy(); prog('trade'); toast('💵 بعت الذهب بـ'+fmt(v),'good');
+  renderBank(); renderMarkets(); touchSave();
+}
+function buyFx(){
+  const budget=S.balance*0.25, q=Math.max(1,Math.floor(budget/S.fx.price));
+  if(!spend(q*S.fx.price)){ SFX.err(); toast('الرصيد مش كفاية','bad'); return; }
+  S.fx.own+=q; SFX.buy(); prog('trade'); logAdd('💵','اشتريت '+q+' دولار');
+  renderBank(); renderMarkets(); touchSave();
+}
+function sellFx(){
+  if(S.fx.own<1){ SFX.err(); return; }
+  const v=S.fx.own*S.fx.price; addBal(v); logAdd('💵','بعت الدولار بـ'+fmt(v));
+  S.fx.own=0; SFX.buy(); prog('trade'); renderBank(); renderMarkets(); touchSave();
+}
+
+/* ============ stocks ============ */
+function stockTick(){
+  STOCKS.forEach(s=>{
+    const p=S.px[s.id]||s.base;
+    const np=Math.max(s.base*0.35,Math.min(s.base*3,p*(1+rnd(-s.vol/3,s.vol/3+.002))));
+    S.px[s.id]=np;
+    (S.hist[s.id]=S.hist[s.id]||[p]).push(np);
+    if(S.hist[s.id].length>40)S.hist[s.id].shift();
+  });
+  if($('#view-markets').classList.contains('on')&&!$('#stocksPanel').classList.contains('hide')) renderStocks();
+}
+function renderStocks(){
+  const box=$('#stockList'); if(!box) return;
+  box.innerHTML='';
+  STOCKS.forEach(s=>{
+    const p=S.px[s.id]||s.base, h=S.hist[s.id]||[], ch=h.length>1?((p-h[0])/h[0]*100):0;
+    const locked=S.earned<65e3, own=(S.stocks[s.id]||{q:0}).q;
+    const el=document.createElement('div'); el.className='row'; el.style.opacity=locked?.55:1;
+    el.innerHTML='<div class="ic">'+(locked?'🔒':s.e)+'</div>'+
+      '<div class="info"><div class="nm">'+s.n+' <span class="mono small muted">'+s.t+'</span></div>'+
+      '<div class="ds">'+(locked?'يُفتح عند 65 ألف إجمالي أرباح':('سعر '+fmtExact(p)+' · عندك '+own+' سهم'))+'</div></div>'+
+      '<div class="mono" style="font-weight:700;font-size:11px;color:'+(ch>=0?'#059669':'#dc2626')+'">'+(ch>=0?'▲':'▼')+Math.abs(ch).toFixed(2)+'%</div>';
+    if(!locked){ el.style.cursor='pointer'; el.onclick=()=>{ S.sel=s.id; renderStocks(); }; }
+    box.appendChild(el);
+  });
+  const s=STOCKS.find(x=>x.id===S.sel)||STOCKS[0];
+  const p=S.px[s.id]||s.base, own=S.stocks[s.id]||{q:0}, h=S.hist[s.id]||[];
+  const ch=h.length>1?((p-h[0])/h[0]*100):0;
+  $('#stockDetail').innerHTML=
+   '<div style="display:flex;justify-content:space-between;align-items:flex-start">'+
+    '<div><div class="bank-lbl" style="color:var(--muted)">'+s.n+' ('+s.t+')</div>'+
+     '<div class="mono" style="font-size:24px;font-weight:700">'+fmtExact(p)+'</div>'+
+     '<div class="small" style="color:'+(ch>=0?'#059669':'#dc2626')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'% · عمولة '+(s.fee*100).toFixed(1)+'%</div></div>'+
+    '<div class="center"><div class="bank-lbl" style="color:var(--muted)">أسهمك</div><div class="mono" style="font-weight:700;font-size:17px">'+own.q+'</div>'+
+     '<div class="small muted">'+fmt(own.q*p)+' ج.م</div></div></div>'+
+   '<canvas class="chart" id="stockChart" height="130" style="margin-top:10px"></canvas>'+
+   '<div class="grid2" style="margin-top:10px">'+
+    '<button class="btn" data-buy=".25">اشتري 25%</button><button class="btn" data-buy="1">اشتري الكل</button>'+
+    '<button class="btn ghost" data-sell=".5">بيع 50%</button><button class="btn ghost" data-sell="1">بيع الكل</button></div>'+
+   '<p class="small muted center" style="margin:9px 0 0">توزيعات أرباح: '+fmt(own.q*p*0.00002)+' ج.م/ث</p>';
+  chart($('#stockChart'),h,'#0ea5e9');
+  $$('#stockDetail [data-buy]').forEach(b=>b.onclick=()=>buyStock(s.id,parseFloat(b.dataset.buy)));
+  $$('#stockDetail [data-sell]').forEach(b=>b.onclick=()=>sellStock(s.id,parseFloat(b.dataset.sell)));
+}
+function buyStock(id,frac){
+  const s=STOCKS.find(x=>x.id===id), p=S.px[id]||s.base;
+  const q=Math.floor((S.balance*frac)/(p*(1+s.fee)));
+  if(q<1){ SFX.err(); toast('الرصيد مش كفاية لسهم','bad'); return; }
+  if(!spend(q*p*(1+s.fee))){ SFX.err(); return; }
+  S.stocks[id]=S.stocks[id]||{q:0}; S.stocks[id].q+=q;
+  SFX.buy(); prog('trade'); logAdd('📈','اشتريت '+q+' سهم '+s.n);
+  toast('📈 اشتريت '+q+' سهم '+s.n,'good'); renderStocks(); renderBank(); touchSave();
+}
+function sellStock(id,frac){
+  const s=STOCKS.find(x=>x.id===id), p=S.px[id]||s.base, own=S.stocks[id]||{q:0};
+  const q=frac>=1?own.q:Math.max(1,Math.floor(own.q*frac));
+  if(own.q<1||q>own.q){ SFX.err(); toast('معاكش أسهم','bad'); return; }
+  own.q-=q; const v=q*p*(1-s.fee); addBal(v);
+  SFX.buy(); prog('trade'); logAdd('📉','بعت '+q+' سهم '+s.n+' بـ'+fmt(v));
+  toast('💵 بعت '+q+' سهم بـ'+fmt(v),'good'); renderStocks(); renderBank(); touchSave();
+}
+
+/* ============ leaders ============ */
+function renderLeaders(){
+  const {r,next}=rank();
+  $('#myRankIcon').textContent=r.e; $('#myRankName').textContent=r.n;
+  $('#myRankVal').textContent=fmt(netWorth());
+  if(next){
+    const pct=clamp((netWorth()-r.at)/(next.at-r.at),0,1);
+    $('#myRankNext').textContent=((pct*100).toFixed(1))+'% للرتبة اللي بعدها: '+next.n;
+    $('#rankBar').style.width=(pct*100).toFixed(1)+'%';
+  } else { $('#myRankNext').textContent='أنت في القمة 👑'; $('#rankBar').style.width='100%'; }
+  const tab=$('#lbSeg button.on')?.dataset.tab||'celebs';
+  const box=$('#lbList'); box.innerHTML='';
+  let list=CELEBS.map((c,i)=>({...c,pos:i+1}));
+  if(tab==='passed') list=list.filter(c=>netWorth()>=c.w);
+  list.forEach(c=>{
+    const passed=netWorth()>=c.w;
+    const el=document.createElement('div'); el.className='lb-row'+(passed?' passed':'');
+    el.innerHTML='<div class="pos">'+c.pos+'</div><div class="av">'+c.e+'</div>'+
+      '<div class="nm">'+c.n+(c.rw&&!passed?'<div class="rw">مكافأة '+fmt(c.rw)+' لما تعديه</div>':'')+'</div>'+
+      '<div class="vl">'+fmt(c.w)+'</div>';
+    box.appendChild(el);
+  });
+  if(!list.length) box.innerHTML='<p class="small muted center">لسه معديتش حد. كمل ضغط!</p>';
+}
+
+/* ============ tasks ============ */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+function ensureTasks(){ if(S.tasks.date!==today()) S.tasks={date:today(),done:{},prog:{}}; }
+function prog(id){
+  ensureTasks(); const t=TASKS.find(x=>x.id===id); if(!t||S.tasks.done[id]) return;
+  S.tasks.prog[id]=(S.tasks.prog[id]||0)+1;
+  if($('#taskCount')) $('#taskCount').textContent=Object.keys(S.tasks.done).length+'/'+TASKS.length;
+}
+function renderTasks(){
+  ensureTasks();
+  const box=$('#taskList'); if(!box) return; box.innerHTML='';
+  TASKS.forEach(t=>{
+    const p=Math.min(t.need,S.tasks.prog[t.id]||0), done=S.tasks.done[t.id], ready=p>=t.need&&!done;
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">'+(done?'✅':'📋')+'</div>'+
+      '<div class="info"><div class="nm">'+t.t+'</div><div class="ds">'+p+'/'+t.need+' · '+t.g+' 💎'+(t.m?' + '+fmt(t.m)+' ج.م':'')+'</div></div>'+
+      '<button class="btn '+(done?'done':'')+'" '+(ready?'':'disabled')+'>'+(done?'تم':ready?'استلم':'—')+'</button>';
+    el.querySelector('button').onclick=()=>{
+      if(!ready) return;
+      S.tasks.done[t.id]=true; S.gems+=t.g; if(t.m) addBal(t.m);
+      SFX.celebrate(); toast('✅ استلمت مكافأة المهمة','good'); renderTasks(); renderBank(); touchSave();
+    };
+    box.appendChild(el);
+  });
+  if($('#taskCount')) $('#taskCount').textContent=Object.keys(S.tasks.done).length+'/'+TASKS.length;
+}
+
+/* ============ wheel ============ */
+const SEGS=[{t:'500',v:500,k:'c',c:'#0d9488'},{t:'25💎',v:25,k:'g',c:'#2563eb'},
+ {t:'10 ألف',v:10000,k:'c',c:'#9333ea'},{t:'50💎',v:50,k:'g',c:'#0891b2'},
+ {t:'100 ألف',v:100000,k:'c',c:'#ec4899'},{t:'5💎',v:5,k:'g',c:'#d97706'},
+ {t:'5 آلاف',v:5000,k:'c',c:'#059669'},{t:'×1.65',v:0,k:'b',c:'#ea580c'}];
+function buildWheel(){
+  const w=$('#wheel'); if(!w||w.dataset.done) return; w.dataset.done='1';
+  const n=SEGS.length, step=360/n;
+  w.style.background='conic-gradient('+SEGS.map((s,i)=>s.c+' '+(i*step)+'deg '+((i+1)*step)+'deg').join(',')+')';
+  w.innerHTML=SEGS.map((s,i)=>{ const a=i*step+step/2;
+    return '<span style="position:absolute;left:50%;top:50%;transform:rotate('+(a-90)+'deg) translate(82px) rotate('+(90-a)+'deg);font-size:9px;font-weight:800;color:#fff;white-space:nowrap">'+s.t+'</span>'; }).join('');
+}
+function spinWheel(){
+  buildWheel();
+  const now=Date.now(), free=now-S.wheel.last>600000;
+  if(!free){ if(S.gems<25){ SFX.err(); toast('محتاج 25 💎','bad'); return; } S.gems-=25; }
+  const idx=Math.floor(Math.random()*SEGS.length), step=360/SEGS.length;
+  const w=$('#wheel'); w.style.transform='rotate('+(360*6+(360-idx*step-step/2))+'deg)';
+  let n=0; const ti=setInterval(()=>{ SFX.wheel(); if(++n>16) clearInterval(ti); },130);
+  setTimeout(()=>{
+    const s=SEGS[idx];
+    if(s.k==='c') addBal(s.v); else if(s.k==='g') S.gems+=s.v; else { S.feverEnd=performance.now()+12000; S.fever=100; }
+    SFX.celebrate(); toast('🎉 كسبت: '+s.t,'gold');
+    S.wheel.last=now; prog('spin'); renderBank(); touchSave();
+  },4300);
+}
+
+/* ============ streak / gifts / invite / clans / vip / companies / loans ============ */
+function renderStreak(){
+  const box=$('#streakGrid'); if(!box) return; box.innerHTML='';
+  for(let i=1;i<=7;i++){
+    const done=S.streak.day>=i;
+    const el=document.createElement('div'); el.className='tile'; el.style.opacity=done?.55:1;
+    el.innerHTML='<div class="e">'+(done?'✅':'🎁')+'</div><div class="t">يوم '+i+'</div><div class="d">'+fmt(1000*Math.pow(3,i-1))+'</div>';
+    box.appendChild(el);
+  }
+  if($('#tileStreak')) $('#tileStreak').textContent='يوم '+Math.max(1,S.streak.day);
+}
+function claimStreak(){
+  const t=today();
+  if(S.streak.last===t){ SFX.err(); toast('استلمت مكافأة النهاردة','bad'); return; }
+  const y=new Date(Date.now()-864e5), ys=y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate());
+  S.streak.day=S.streak.last===ys?Math.min(7,S.streak.day+1):1;
+  S.streak.last=t;
+  const amt=1000*Math.pow(3,S.streak.day-1);
+  addBal(amt); S.gems+=5*S.streak.day;
+  SFX.gift(); toast('🔥 يوم '+S.streak.day+': +'+fmt(amt)+' ج.م','good');
+  renderStreak(); renderBank(); touchSave();
+}
+function renderGifts(){
+  const box=$('#giftList'); if(!box) return; box.innerHTML='';
+  const ready=Date.now()-S.gifts.last>180000;
+  [['🎁','هدية السوق','كل 3 دقايق',ready],['💎','صندوق الجواهر','5 جواهر',true],['🤝','هدية صديق','من أصدقائك',false]].forEach(([e,n,d,ok],i)=>{
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">'+e+'</div><div class="info"><div class="nm">'+n+'</div><div class="ds">'+d+'</div></div>'+
+      '<button class="btn '+(ok?'':'ghost')+'" '+(ok?'':'disabled')+'>'+(ok?'استلم':'بعدين')+'</button>';
+    el.querySelector('button').onclick=()=>{
+      if(i===0){ S.gifts.last=Date.now(); const amt=Math.max(500,ipsRaw()*30); addBal(amt); toast('🎁 استلمت '+fmt(amt)+' ج.م','good'); }
+      else if(i===1){ S.gems+=5; toast('💎 +5 جواهر','good'); }
+      SFX.gift(); renderGifts(); renderBank(); touchSave();
+    };
+    box.appendChild(el);
+  });
+  if($('#tileGifts')) $('#tileGifts').textContent=ready?'جاهزة':'بعد 3 دقايق';
+}
+function renderInvite(){
+  const code=btoa(String(S.started)).replace(/[^a-zA-Z0-9]/g,'').slice(0,8);
+  $('#inviteLink').textContent='https://devabdelfatah.github.io/souq-al-arab/?ref='+code;
+  $('#inviteCount').textContent=S.invites||0;
+}
+function renderClans(){
+  const box=$('#clanList'); if(!box) return; box.innerHTML='';
+  CLANS.forEach(c=>{
+    const joined=S.clan===c.id;
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">'+c.e+'</div><div class="info"><div class="nm">'+c.n+'</div>'+
+      '<div class="ds">+'+Math.round(c.b*100)+'% دخل · '+c.mem+' عضو</div></div>'+
+      '<button class="btn '+(joined?'done':'')+'">'+(joined?'منضم':'انضم')+'</button>';
+    el.querySelector('button').onclick=()=>{
+      if(joined){ S.clan=null; toast('سيبت الكلان','bad'); }
+      else { S.clan=c.id; SFX.celebrate(); toast('🏰 انضميت لـ'+c.n,'good'); }
+      renderClans(); renderBank(); touchSave();
+    };
+    box.appendChild(el);
+  });
+}
+function renderVip(){
+  const box=$('#vipList'); if(!box) return; box.innerHTML='';
+  VIP.forEach((v,i)=>{
+    const owned=S.vip>=i+1;
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">'+(i===3?'💎':i===2?'👑':i===1?'🖤':'🐋')+'</div>'+
+      '<div class="info"><div class="nm">'+v.n+'</div><div class="ds">+'+Math.round(v.i*100)+'% دخل · +'+Math.round(v.cb*100)+'% كاش باك'+(v.tax?' · ضرائب ×'+v.tax:'')+'</div></div>'+
+      '<button class="btn '+(owned?'done':'')+'">'+(owned?'مفعّل':v.c+' 💎')+'</button>';
+    el.querySelector('button').onclick=()=>{
+      if(owned) return;
+      if(S.gems<v.c){ SFX.err(); toast('محتاج '+v.c+' 💎','bad'); return; }
+      S.gems-=v.c; S.vip=i+1; SFX.celebrate(); toast('👑 '+v.n+' اتفعّل','gold');
+      renderVip(); renderBank(); touchSave();
+    };
+    box.appendChild(el);
+  });
+}
+function compCost(){ return S.company?100000*Math.pow(3,S.company.count):100000; }
+function renderCompanies(){
+  const box=$('#companyList'); if(!box) return; box.innerHTML='';
+  const el=document.createElement('div'); el.className='row';
+  if(S.company){
+    el.innerHTML='<div class="ic">🏢</div><div class="info"><div class="nm">'+S.company.name+'</div>'+
+      '<div class="ds">+'+Math.round(S.company.count*10)+'% دخل · توسيع بـ'+fmt(compCost())+'</div></div>'+
+      '<button class="btn">توسيع</button>';
+    el.querySelector('button').onclick=()=>{
+      if(!spend(compCost())){ SFX.err(); toast('محتاج '+fmt(compCost())+' ج.م','bad'); return; }
+      S.company.count++; SFX.buy(); toast('🏢 توسعت الشركة','good'); renderCompanies(); renderBank(); touchSave();
+    };
+  }else{
+    el.innerHTML='<div class="ic">🏗️</div><div class="info"><div class="nm">مفيش شركة لسه</div>'+
+      '<div class="ds">التأسيس بـ'+fmt(compCost())+' ج.م وبيزود دخلك 10%</div></div>';
+  }
+  box.appendChild(el);
+  if($('#btnCreateCompany')) $('#btnCreateCompany').textContent=S.company?'شركة موجودة':'أسّس شركة';
+}
+function createCompany(){
+  if(S.company){ SFX.err(); toast('عندك شركة بالفعل','bad'); return; }
+  const name=($('#companyName').value||'').trim()||'شركة سوق العرب';
+  if(!spend(compCost())){ SFX.err(); toast('محتاج '+fmt(compCost())+' ج.م','bad'); return; }
+  S.company={name,count:1}; SFX.celebrate(); toast('🏢 تأسست «'+name+'»','gold');
+  logAdd('🏢','أسست شركة '+name); renderCompanies(); renderBank(); touchSave();
+}
+function renderLoans(){
+  const box=$('#loanList'); if(!box) return; box.innerHTML='';
+  if(S.loan){
+    const l=S.loan;
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">🏦</div><div class="info"><div class="nm">'+l.n+'</div>'+
+      '<div class="ds">متبقي '+fmt(l.left)+' ج.م · فايدة '+(l.rate*100).toFixed(0)+'%/دقيقة</div></div>'+
+      '<button class="btn">سدّد</button>';
+    el.querySelector('button').onclick=()=>{
+      if(!spend(l.left)){ SFX.err(); toast('محتاج '+fmt(l.left),'bad'); return; }
+      S.loan=null; SFX.celebrate(); toast('✅ سددت القرض','good'); renderLoans(); renderBank(); touchSave();
+    };
+    box.appendChild(el);
+    return;
+  }
+  LOANS.forEach(l=>{
+    const cap=netWorth()*l.cap;
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">'+(l.cap>2?'🔥':'🏦')+'</div><div class="info"><div class="nm">'+l.n+'</div>'+
+      '<div class="ds">'+(l.rate*100).toFixed(0)+'%/دقيقة · حتى '+fmt(Math.max(l.min,cap))+'</div></div>'+
+      '<button class="btn" '+(netWorth()<l.min?'disabled':'')+'>'+(netWorth()<l.min?'🔒 '+fmt(l.min):'اقترض')+'</button>';
+    el.querySelector('button').onclick=()=>{
+      const amt=Math.max(l.min,cap);
+      S.loan={n:l.n,left:amt*1.15,rate:l.rate,t:l.dur}; addBal(amt);
+      SFX.buy(); toast('🏦 اقترضت '+fmt(amt)+' ج.م','gold'); logAdd('🏦','قرض '+l.n);
+      renderLoans(); renderBank(); touchSave();
+    };
+    box.appendChild(el);
+  });
+}
+function loanTick(dt){
+  if(!S.loan) return;
+  const l=S.loan;
+  const interest=l.left*(l.rate/60)*dt;
+  l.left+=interest;
+  const pay=Math.min(l.left,ipsRaw()*dt*0.5);
+  l.left-=pay; S.balance-=Math.min(S.balance,pay);
+  if(l.left<=0){ S.loan=null; toast('✅ القرض اتسدد تلقائيًا','good'); }
+  if(S.balance<=-100e6){ S.balance=-100e6; if(S.loan){ S.balance*=0.15; S.loan=null; SFX.alarm(); toast('🔥 تعثر — البنك صادر 85% من ثروتك','bad'); } }
+}
+
+/* ============ share card ============ */
+function drawShare(){
+  const cv=$('#shareCanvas'); if(!cv) return;
+  const c=cv.getContext('2d'), W=600,H=600, t=THEMES[S.stage];
+  const g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,t.bg); g.addColorStop(1,t.a+'33');
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.textAlign='center';
+  c.fillStyle=t.a; c.font='900 34px Cairo, sans-serif'; c.fillText('سوق العرب',W/2,86);
+  c.fillStyle='rgba(127,127,127,.85)'; c.font='700 17px Cairo, sans-serif'; c.fillText('بطاقة رتبتي في السوق',W/2,118);
+  c.font='900 82px sans-serif'; c.fillText(rank().r.e,W/2,240);
+  c.fillStyle=t.light?'#0f172a':'#fff'; c.font='900 38px Cairo, sans-serif'; c.fillText(rank().r.n,W/2,304);
+  c.fillStyle=t.a; c.font='900 48px "IBM Plex Mono", monospace'; c.fillText(fmt(netWorth())+' ج.م',W/2,380);
+  c.fillStyle=t.light?'#334155':'rgba(255,255,255,.75)'; c.font='700 21px Cairo, sans-serif';
+  c.fillText('المرحلة '+(S.stage+1)+'/20 — '+STAGES[S.stage].n,W/2,428);
+  c.fillText('الثيم: '+t.n,W/2,462);
+  c.fillText('بطاقة '+tier().n,W/2,496);
+  c.fillStyle=t.a; c.font='700 15px "IBM Plex Mono", monospace'; c.fillText('souq-al-arab',W/2,552);
+}
+
+/* ============ modals / nav ============ */
+function openModal(id){
+  $('#'+id).classList.add('on'); SFX.menu();
+  if(id==='m-wheel') buildWheel();
+  if(id==='m-streak') renderStreak();
+  if(id==='m-gifts') renderGifts();
+  if(id==='m-invite') renderInvite();
+  if(id==='m-friends') renderFriends();
+  if(id==='m-share') drawShare();
+  if(id==='m-settings') renderSettings();
+}
+function closeModal(el){ el.classList.remove('on'); SFX.close(); }
+function renderSettings(){
+  $('#setName').textContent=S.name;
+  $('#setTaps').textContent=fmtExact(S.taps);
+  $('#setEarned').textContent=fmtExact(S.earned);
+  $('#togSound').classList.toggle('on',S.set.sound);
+  $('#togVibrate').classList.toggle('on',S.set.vibrate);
+  $('#togFx').classList.toggle('on',S.set.fx);
+}
+function renderFriends(){
+  const box=$('#friendList'); if(!box) return; box.innerHTML='';
+  ['مينا','حسن','سارة','كريم','نور'].forEach((n,i)=>{
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<div class="ic">'+['🧑‍💻','🧔','👩','🧑‍🎓','👩‍💼'][i]+'</div>'+
+      '<div class="info"><div class="nm">'+n+'</div><div class="ds">'+(i%2?'متصل الآن':'آخر ظهور قريب')+'</div></div>'+
+      '<button class="btn ghost">هدية</button>';
+    el.querySelector('button').onclick=()=>{ S.gems+=2; SFX.gift(); toast('🎁 بعتت هدية لـ'+n,'good'); renderBank(); touchSave(); };
+    box.appendChild(el);
+  });
+}
+function renderLog(){
+  const box=$('#logBox'); if(!box) return;
+  box.innerHTML=S.log.length?S.log.slice(0,20).map(l=>'<div class="kv"><span>'+l.icon+' '+l.text+'</span><b class="small muted">'+new Date(l.t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+'</b></div>').join(''):'<p class="small muted center">لسه مفيش عمليات</p>';
+  if($('#logCount')) $('#logCount').textContent=S.log.length+' عملية';
+}
+function renderAch(){
+  const box=$('#achBox'); if(!box) return;
+  const items=[[S.taps>=100,'👆','100 ضغطة'],[S.taps>=1000,'💪','1000 ضغطة'],
+    [S.stage>=4,'🏪','وصلت مرحلة 5'],[S.stage>=9,'🦈','وصلت مرحلة 10'],
+    [!!S.company,'🏢','أسست شركة'],[S.gold.own>=3,'🥇','ملاك 3 جرام ذهب'],
+    [!!S.clan,'🏰','انضممت لكلان'],[S.vip>0,'👑','عضو VIP']];
+  box.innerHTML=items.map(([ok,e,t])=>'<div class="kv"><span>'+e+' '+t+'</span><b>'+(ok?'✅':'⬜')+'</b></div>').join('');
+}
+function switchView(v){
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+v));
+  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  if(v==='markets') renderMarkets();
+  if(v==='ups'){ renderUps('#allUps'); renderLog(); }
+  if(v==='social'){ renderLeaders(); renderTasks(); renderAch(); }
+  if(v==='biz'){ renderCompanies(); renderClans(); renderVip(); renderLoans(); }
+  window.scrollTo({top:0,behavior:'smooth'});
+  SFX.menu();
+}
+
+/* ============ loop ============ */
+let last=performance.now(), ui=0, sv=0, mk=0, st=0;
+function loop(now){
+  const dt=Math.min(.5,(now-last)/1000); last=now;
+  const gain=ipsRaw()*dt;
+  if(gain>0) addBal(gain);
+  if(S.ups.bot>0){ S.botAcc=(S.botAcc||0)+dt*S.ups.bot;
+    while(S.botAcc>=1){ S.botAcc-=1; S.taps++; addBal(tapPower()); } }
+  if(performance.now()>S.feverEnd) S.fever=Math.max(0,S.fever-dt*18);
+  ui+=dt;
+  if(ui>.12){ ui=0; renderBank(); renderStage(); renderFever();
+    if($('#view-markets').classList.contains('on')) renderMarkets(); }
+  sv+=dt; if(sv>8){ sv=0; save(); }
+  mk+=dt; if(mk>1){ mk=0; marketTick(); }
+  st+=dt; if(st>1.4){ st=0; stockTick(); }
+  taxTick(dt); loanTick(dt);
+  requestAnimationFrame(loop);
+}
+
+/* ============ init ============ */
+function init(){
+  S=load(); applyTheme();
+  if(!Object.keys(S.px||{}).length){ S.px={}; STOCKS.forEach(s=>S.px[s.id]=s.base); }
+  if(!S.hist) S.hist={}; STOCKS.forEach(s=>{ if(!S.hist[s.id]) S.hist[s.id]=[S.px[s.id]||s.base]; });
+  if(!S.gold.hist||!S.gold.hist.length) S.gold.hist=[S.gold.price];
+  if(!S.fx.hist||!S.fx.hist.length) S.fx.hist=[S.fx.price];
+  ensureTasks();
+
+  const btn=$('#tapBtn');
+  const hit=e=>{ e.preventDefault(); btn.classList.add('press'); setTimeout(()=>btn.classList.remove('press'),70);
+    const p=e.touches?e.touches[0]:e; doTap(p?p.clientX:null,p?p.clientY:null); buzz(7); };
+  btn.addEventListener('touchstart',hit,{passive:false});
+  btn.addEventListener('mousedown',hit);
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'&&!e.repeat){ e.preventDefault(); btn.classList.add('press'); doTap(null,null); } });
+  document.addEventListener('keyup',e=>{ if(e.code==='Space') btn.classList.remove('press'); });
+
+  $$('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+  $('#btnSettings').onclick=()=>openModal('m-settings');
+  $$('[data-modal]').forEach(b=>b.onclick=()=>openModal('m-'+b.dataset.modal));
+  $$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.closest('.modal')));
+  $$('.modal').forEach(m=>m.onclick=e=>{ if(e.target===m) closeModal(m); });
+  $('#btnAllUps').onclick=()=>switchView('ups');
+
+  $('#payTax').onclick=payTax; $('#delayTax').onclick=delayTax;
+  $('#goldBuy').onclick=buyGold; $('#goldSell').onclick=sellGold;
+  $('#fxBuy').onclick=buyFx; $('#fxSell').onclick=sellFx;
+
+  $$('#mktSeg button').forEach(b=>b.onclick=()=>{
+    $$('#mktSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const t=b.dataset.tab;
+    $('#goldPanel').classList.toggle('hide',t!=='gold');
+    $('#fxPanel').classList.toggle('hide',t!=='fx');
+    $('#stocksPanel').classList.toggle('hide',t!=='stocks');
+    $('#newsPanel').classList.toggle('hide',t!=='news');
+    if(t==='stocks') renderStocks();
+    renderMarkets(); SFX.menu();
+  });
+  $$('#bizSeg button').forEach(b=>b.onclick=()=>{
+    $$('#bizSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const t=b.dataset.tab;
+    ['companies','clans','vip','loans'].forEach(k=>$('#'+k+'Panel').classList.toggle('hide',t!==k));
+    if(t==='loans') renderLoans(); SFX.menu();
+  });
+  $$('#socialSeg button').forEach(b=>b.onclick=()=>{
+    $$('#socialSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const t=b.dataset.tab;
+    ['leaders','tasks','rewards'].forEach(k=>$('#'+k+'Panel').classList.toggle('hide',t!==k));
+    if(t==='leaders') renderLeaders(); if(t==='rewards') renderAch(); SFX.menu();
+  });
+  $$('#lbSeg button').forEach(b=>b.onclick=()=>{
+    $$('#lbSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); renderLeaders();
+  });
+  $('#btnShareRank').onclick=()=>openModal('m-share');
+  $('#btnDownloadShare').onclick=()=>{ const a=document.createElement('a');
+    a.download='souq-al-arab-rank.png'; a.href=$('#shareCanvas').toDataURL('image/png'); a.click(); };
+  $('#btnRefreshLb').onclick=()=>{ renderLeaders(); toast('🔄 اتحدثت القايمة','good'); };
+  $('#spinBtn').onclick=spinWheel;
+  $('#claimStreak').onclick=claimStreak;
+  $('#btnCreateCompany').onclick=createCompany;
+
+  $('#togSound').onclick=()=>{ S.set.sound=!S.set.sound; if(S.set.sound) SFX.celebrate(); renderSettings(); touchSave(); };
+  $('#togVibrate').onclick=()=>{ S.set.vibrate=!S.set.vibrate; buzz(20); renderSettings(); touchSave(); };
+  $('#togFx').onclick=()=>{ S.set.fx=!S.set.fx; renderSettings(); touchSave(); };
+  $('#btnExport').onclick=()=>{ const b=new Blob([JSON.stringify(S)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='souq-al-arab-save.json'; a.click(); };
+  $('#btnReset').onclick=()=>{ if(confirm('متأكد؟ هتمسح كل تقدمك.')){ localStorage.removeItem(KEY); location.reload(); } };
+  $('#btnCopyInvite').onclick=()=>{ const t=$('#inviteLink').textContent;
+    navigator.clipboard?.writeText(t).then(()=>toast('📋 اتنسخ اللينك','good'),()=>toast(t,'')); };
+  $('#btnShareInvite').onclick=()=>{ const t='العب سوق العرب معايا 💰 '+$('#inviteLink').textContent;
+    if(navigator.share) navigator.share({title:'سوق العرب',text:t}).catch(()=>{}); else toast('انسخ اللينك وابعته',''); };
+
+  renderUps('#quickUps'); renderUps('#allUps');
+  renderStage(); renderBank(); renderFever(); renderTicker(); renderMarkets();
+  renderTasks(); renderGifts(); renderCompanies(); renderClans(); renderVip(); renderLoans(); renderLog(); renderAch();
+  requestAnimationFrame(loop);
+  setTimeout(save,1500);
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
